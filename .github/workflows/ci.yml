@@ -1,0 +1,149 @@
+# Tests everything on every push and pull request, then deploys to Vercel once it all passes:
+# pull requests get a preview link, main goes to production.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: Typecheck, lint, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc -b --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      # No Supabase variables here, so this also proves the site builds from its built-in content.
+      - name: Build and prerender
+        run: npm run build
+      - name: Generated SQL files are up to date
+        run: |
+          npm run db:schema
+          npm run seed
+          git diff --exit-code -- supabase/schema.sql supabase/seed.sql \
+            || { echo "::error::Run 'npm run db:schema' and 'npm run seed', then commit supabase/schema.sql and supabase/seed.sql"; exit 1; }
+
+  database:
+    name: Database migrations, seed and security tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      # Starts Postgres, Auth and Storage, applies supabase/migrations in order, then loads seed.sql.
+      - name: Start local Supabase
+        run: supabase start
+      - name: Security and integrity tests
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
+            -v ON_ERROR_STOP=1 -f supabase/tests/rls_test.sql | tee rls_test.log
+          grep -q "All database tests passed" rls_test.log
+      - name: Migrations can run again safely
+        run: |
+          for f in supabase/migrations/*.sql; do
+            psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -q -f "$f"
+          done
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f supabase/tests/rls_test.sql \
+            | grep -q "All database tests passed"
+      - name: Public API serves the content
+        run: |
+          eval "$(supabase status -o env)"
+          curl -sf -X POST "$API_URL/rest/v1/rpc/get_site_content" \
+            -H "apikey: $ANON_KEY" -H "Content-Type: application/json" -d '{}' > content.json
+          node -e '
+            const c = require("./content.json");
+            const keys = ["events", "committee", "sponsors", "galleries", "pricing", "site", "legal"];
+            const missing = keys.filter((k) => !(k in c));
+            if (missing.length) { console.error("Missing sections:", missing); process.exit(1); }
+            console.log("All 7 sections served:", keys.map((k) => `${k}=${Array.isArray(c[k]) ? c[k].length : "ok"}`).join(" "));
+          '
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API_URL/rest/v1/rpc/save_section" \
+            -H "apikey: $ANON_KEY" -H "Content-Type: application/json" -d '{"p_key":"events","p_data":[]}')
+          if [ "$code" = "200" ] || [ "$code" = "204" ]; then echo "::error::A visitor could call save_section"; exit 1; fi
+          echo "Visitor save refused with HTTP $code"
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
+
+  deploy:
+    name: Deploy to Vercel
+    needs: [app, database]
+    # Only for this repository's own branches: forks don't get secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+      PROD_FLAG: ${{ github.ref == 'refs/heads/main' && '--prod' || '' }}
+    steps:
+      - name: Check Vercel is configured
+        id: check
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::Deploy skipped: add the VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID repository secrets to turn it on."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pull Vercel settings and environment variables
+        if: steps.check.outputs.ready == 'true'
+        run: npx --yes vercel@latest pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
+      # Builds with the project's Vercel variables, so the live Supabase content is prerendered.
+      - name: Build
+        if: steps.check.outputs.ready == 'true'
+        run: npx --yes vercel@latest build $PROD_FLAG --token="$VERCEL_TOKEN"
+      - name: Deploy
+        id: deploy
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          url=$(npx --yes vercel@latest deploy --prebuilt $PROD_FLAG --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment the preview link on the pull request
+        if: steps.check.outputs.ready == 'true' && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        # Values come in as environment variables, never pasted into the script, so nothing in them can run as code.
+        run: |
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "Preview: $PREVIEW_URL (commit $GITHUB_SHA)"
