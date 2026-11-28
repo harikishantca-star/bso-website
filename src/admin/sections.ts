@@ -136,9 +136,8 @@ export const SECTIONS: SectionDef[] = [
     root: {
       kind: 'object', name: 'site', label: 'Site', fields: [
         { kind: 'object', name: 'president', label: 'President’s message', fields: [
-          { kind: 'text', name: 'name', label: 'Name', required: true, half: true },
-          { kind: 'text', name: 'term', label: 'Term', required: true, half: true },
-          { kind: 'image', name: 'photo', label: 'Portrait', folder: 'site' },
+          { kind: 'text', name: 'name', label: 'Name', required: true, hint: 'Must match a name in Committee. Their term comes from there.' },
+          { kind: 'image', name: 'photo', label: 'Portrait', folder: 'site', hint: 'If empty, their Committee portrait is used' },
           { kind: 'text', name: 'opening', label: 'Opening line (shown as a quote)', required: true },
           { kind: 'textarea', name: 'summary', label: 'Summary for the home page', required: true },
           { kind: 'textarea', name: 'message', label: 'Full message for the About page', hint: 'Leave a blank line between paragraphs' },

@@ -2,22 +2,26 @@
 // With Supabase configured, the latest content from the admin portal is baked in.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-const { render, pathsFor, bundled } = await import(path.join(root, 'dist-ssr', 'entry-server.js'));
+const { render, pathsFor, bundled } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 
 let content = bundled;
 const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key } = process.env;
 if (url && key) {
   try {
-    const res = await fetch(`${url}/rest/v1/content?select=key,data`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+    const res = await fetch(`${url}/rest/v1/rpc/get_site_content`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: '{}',
+    });
     if (!res.ok) throw new Error(String(res.status));
-    const rows = await res.json();
-    content = { ...bundled, ...Object.fromEntries(rows.map((r) => [r.key, r.data])) };
-    console.log(`Using live content from Supabase (${rows.length} sections)`);
+    const live = await res.json();
+    content = { ...bundled, ...live };
+    console.log(`Using live content from Supabase (${Object.keys(live).length} sections)`);
   } catch (e) {
     console.warn(`Supabase unavailable (${e.message}); prerendering the bundled content`);
   }

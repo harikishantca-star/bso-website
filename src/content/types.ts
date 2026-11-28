@@ -1,6 +1,7 @@
 export type EventStatus = 'upcoming' | 'ended'; // derived from date, never stored
 
 export interface BsoEvent {
+  id?: string; // database row id; absent in the bundled files
   slug: string;
   title: string;
   date: string | null; // ISO 'YYYY-MM-DD'; null while the date is still to be announced
@@ -19,6 +20,7 @@ export interface BsoEvent {
 export type CommitteeGroup = 'executive' | 'committee' | 'trustee' | 'support';
 
 export interface CommitteeMember {
+  id?: string;
   name: string;
   role: string;
   group: CommitteeGroup;
@@ -32,6 +34,7 @@ export interface CommitteeMember {
 export type SponsorTier = 'title-platinum' | 'diamond' | 'gold' | 'silver';
 
 export interface Sponsor {
+  id?: string;
   name: string;
   tier: SponsorTier;
   logo?: string;
@@ -59,6 +62,7 @@ export interface Pricing {
 }
 
 export interface Gallery {
+  id?: string;
   slug: string;
   title: string;
   year: number;

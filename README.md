@@ -48,21 +48,22 @@ Until a photo is added, its slot shows a labelled placeholder saying what belong
 
 Committee members edit the whole site at **brahminsamajontario.org/admin**: events, committee, sponsors, photo albums, prices and Square links, the home slideshow and President's message, contact details and the legal pages. Saved changes appear on the site at once.
 
-- **Sign in:** email link, no password. Only emails in the `admins` table can sign in or save; the database enforces this too (row-level security).
+- **Sign in:** Google account or email link, no password. Google needs Authentication → Sign In / Providers → Google switched on with a Google Cloud OAuth client. Only emails in the `admins` table can sign in or save; the database enforces this too (row-level security).
 - **Overview:** a "Before launch" checklist (placeholder payment links, missing photos and logos, undated events) and when each section was last saved and by whom.
 - **Editing:** every save is checked against the same rules as the build (`src/content/schemas.ts`), with errors shown on the field. Unsaved changes are kept while you move between sections, and the browser warns before you leave.
-- **History:** every save is copied to `content_history`, so any earlier version can be restored from the Supabase table editor.
+- **Database:** one table per kind of content (events, committee, sponsors and so on), with the rules enforced by the database as well as the browser. See [`docs/DATABASE.md`](docs/DATABASE.md).
+- **History:** every added, changed or removed item is recorded in `audit_log` with who did it and the data before and after, so a mistake can be put back from the Supabase table editor.
 - **Demo mode:** with no Supabase keys, the portal saves to the browser instead; that is how the preview link works.
 
 ### Connecting Supabase (one time, about 15 minutes)
 
 1. Create a free project at supabase.com (region: Canada).
-2. SQL Editor → run `supabase/schema.sql`, then `supabase/seed.sql` (regenerate it with `npm run seed` if you edited the JSON files).
+2. SQL Editor → run `supabase/schema.sql`, then `supabase/seed.sql` (regenerate it with `npm run seed` if you edited the JSON files). To check the security rules, run `supabase/tests/rls_test.sql`; it changes nothing.
 3. Add the first admin: `insert into public.admins (email, role) values ('name@domain', 'admin');`
 4. Authentication → URL configuration: set the Site URL to `https://www.brahminsamajontario.org` and add `https://www.brahminsamajontario.org/admin` to Redirect URLs. Turn off "Allow new users to sign up" — invite people from Authentication → Users → Invite, and add them to `admins`.
 5. Authentication → SMTP: connect a real mail sender (the built-in one only sends a few emails an hour).
 6. Copy Project URL and anon key into `.env` / your host's environment as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-7. Optional, for search engines: Database → Webhooks → on `content` insert/update, POST to your Netlify or Vercel build hook. Pages are then re-prerendered within a minute of each save. (Visitors see changes immediately either way.)
+7. Optional, for search engines: Database → Webhooks → on `audit_log` insert, POST to your Netlify or Vercel build hook. Pages are then re-prerendered within a minute of each save. (Visitors see changes immediately either way.)
 
 ## Hosting
 
@@ -74,7 +75,7 @@ Netlify or Vercel: build command `npm run build`, publish directory `dist`, plus
 
 ### Quick guide for committee editors
 
-1. Open `/admin`, enter your email, click the link in the email.
+1. Open `/admin` and press **Continue with Google**, or enter your email and click the link in the email.
 2. Pick a section on the left. Open an item, change it, press **Save and publish**.
 3. **New event:** Events → *New event*. Leave the date empty while it is "to be announced". It moves to Past events by itself the day after.
 4. **After the AGM:** Committee → *New member* for each person with the new term (e.g. `2027-2028`).
