@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BSO site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Hind:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header style="position: sticky; top: 0; z-index: 50; background: #FBF4E6; border-bottom: 1px solid #E4CFA6; font-family: 'Hind', system-ui, sans-serif; color: #2B1B15">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #4B0E1A; min-height: 44px">
+      <span title="Replace with the BSO logo file" style="width: 52px; height: 52px; border-radius: 50%; background: #6E1526; color: #F4B63F; display: flex; align-items: center; justify-content: center; font-family: 'Rozha One', serif; font-size: 19px; letter-spacing: 0.02em; box-shadow: inset 0 0 0 3px #6E1526, inset 0 0 0 5px #F4B63F">BSO</span>
+      <span style="display: flex; flex-direction: column; line-height: 1.1">
+        <span style="font-family: 'Rozha One', serif; font-size: 21px">Brahmin Samaj of Ontario</span>
+        <span style="font-size: 14px; color: #66503F">Since 1971 · Greater Toronto Area</span>
+      </span>
+    </a>
+    <nav aria-label="Main" style="flex: 1 1 520px; display: flex; justify-content: center; min-width: 0">
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; justify-content: center">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+          <li style="position: relative">
+            <sc-if value="{{ it.hasMenu }}" hint-placeholder-val="{{ false }}">
+              <button type="button" aria-expanded="{{ it.expanded }}" onClick="{{ it.toggle }}" style="{{ it.btnStyle }}">
+                {{ it.label }}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ it.chevStyle }}"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <sc-if value="{{ it.expanded }}" hint-placeholder-val="{{ false }}">
+                <ul style="position: absolute; top: calc(100% + 6px); left: 0; min-width: 230px; list-style: none; margin: 0; padding: 8px; background: #FFFBF3; border: 1px solid #E4CFA6; border-radius: 14px; box-shadow: 0 14px 30px -12px rgba(75,14,26,0.35); z-index: 60">
+                  <sc-for list="{{ it.children }}" as="ch" hint-placeholder-count="3">
+                    <li><a href="{{ ch.href }}" style="display: block; padding: 11px 14px; border-radius: 9px; color: #4B0E1A; text-decoration: none; font-size: 17px; font-weight: 500">{{ ch.label }}</a></li>
+                  </sc-for>
+                </ul>
+              </sc-if>
+            </sc-if>
+            <sc-if value="{{ it.plain }}" hint-placeholder-val="{{ true }}">
+              <a href="{{ it.href }}" aria-current="{{ it.current }}" style="{{ it.btnStyle }}">{{ it.label }}</a>
+            </sc-if>
+          </li>
+        </sc-for>
+      </ul>
+    </nav>
+    <a href="Memberships.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #E9862A; color: #4B0E1A; font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 0 2px 0 #B8641A">Become a Member</a>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","events","involved","media","contact"],"default":"home"},"$preview":{"width":1440,"height":120}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: null }; }
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const defs = [
+      { id: 'home', label: 'Home', href: 'Main.dc.html' },
+      { id: 'about', label: 'About Us', children: [
+        { label: 'About Us', href: 'About.dc.html' },
+        { label: 'Committee', href: 'Committee.dc.html' },
+        { label: 'Our Sponsors', href: 'Sponsors.dc.html' } ] },
+      { id: 'events', label: 'Events', children: [
+        { label: 'Upcoming events', href: 'Events.dc.html' },
+        { label: 'Past events', href: 'Events.dc.html#past' },
+        { label: 'Event registration', href: 'Registration.dc.html' } ] },
+      { id: 'involved', label: 'Get Involved', children: [
+        { label: 'Memberships', href: 'Memberships.dc.html' },
+        { label: 'Sponsorship', href: 'Sponsorship.dc.html' },
+        { label: 'Donations', href: 'Donations.dc.html' },
+        { label: 'Volunteer', href: 'Volunteer.dc.html' } ] },
+      { id: 'media', label: 'Media', href: 'Media.dc.html' },
+      { id: 'contact', label: 'Contact Us', href: 'Contact.dc.html' }
+    ];
+    const items = defs.map((d) => {
+      const on = d.id === active;
+      const expanded = this.state.open === d.id;
+      return {
+        ...d,
+        hasMenu: !!d.children,
+        plain: !d.children,
+        expanded,
+        current: on ? 'page' : undefined,
+        toggle: () => this.setState({ open: expanded ? null : d.id }),
+        btnStyle: { display: 'inline-flex', alignItems: 'center', gap: '6px', minHeight: '44px', padding: '0 14px', border: 0, borderRadius: '999px', font: 'inherit', fontSize: '17px', fontWeight: 600, cursor: 'pointer', textDecoration: 'none', color: '#4B0E1A', background: on ? '#F3E3C3' : 'transparent' },
+        chevStyle: { transition: 'transform .2s', transform: expanded ? 'rotate(180deg)' : 'none' }
+      };
+    });
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+ "disclaimer": {
+  "title": "Website Disclaimer and Terms",
+  "intro": "These terms apply to everyone who uses this website or takes part in a Brahmin Samaj of Ontario (BSO) event, as a member, a guest or a volunteer.",
+  "sections": [
+   ["Use of this website", ["BSO is a volunteer-run non-profit. We work to keep event dates, venues and prices on this site correct, but details can change. Please check the event page, or ask the committee, before you travel.", "Links to other websites, including sponsors and Square checkout, are provided for convenience. BSO is not responsible for the content or practices of those sites."]],
+   ["Taking part in events", ["All BSO events are for paid members and their families. Members attend at their own risk. BSO, its committee and its volunteers are not liable for injury, loss or damage to people or belongings at events, except where the law says otherwise.", "Parents and guardians are responsible for their children at all times during an event."]],
+   ["Photographs and video", ["Photographs and video are taken at BSO events and may be shared in the Media albums on this site and on BSO's Facebook and Instagram pages. By attending, you agree to appear in them.", "If you would like a photo of you or your child removed, write to info@brahminsamajontario.org and name the album. We will take it down."]],
+   ["Code of conduct", ["We ask every member, guest and volunteer to treat others with respect, to follow the venue's rules, and to honour the religious character of poojas, havans and other ceremonies.", "The committee may ask anyone who is disrespectful, unsafe or disruptive to leave an event."]],
+   ["Food and allergies", ["Food served at BSO events is prepared by volunteers, caterers or temples, and may contain or come into contact with nuts, dairy, gluten and other allergens.", "If you or your child has a food allergy, please ask before eating and bring what you need. BSO cannot guarantee that any food is free of allergens."]],
+   ["Volunteers", ["Volunteers help under the direction of the committee and agree to follow this code of conduct. Volunteer details are used only to organise volunteering, as described in the Privacy policy."]]
+  ]
+ },
+ "privacy": {
+  "title": "Privacy policy",
+  "intro": "This policy explains what personal information the Brahmin Samaj of Ontario (BSO) collects through this website, why, and how we protect it, in line with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).",
+  "sections": [
+   ["What we collect", ["Contact form: your name, email, phone, preferred contact method, whether you are a member, the topic and your message.", "Volunteer form: your name, address, phone, email, preferred contact method, membership status, the events you are interested in and what you tell us about yourself.", "Event registration: your name, email, phone, membership status and the number of adults and children attending."]],
+   ["Why we collect it", ["To answer your message, organise volunteers, plan events and keep in touch with members about BSO activities. We do not sell or rent your information, and we do not use it for anything you have not asked for."]],
+   ["Payments", ["Memberships, sponsorships and donations are paid on Square, in a new tab. Your card details go to Square directly and never pass through this website. Square's own privacy policy applies to that payment."]],
+   ["Who can see it", ["Form messages are emailed to info@brahminsamajontario.org and read by members of the BSO committee who need them. The form delivery service we use processes them only to deliver them to us."]],
+   ["How long we keep it", ["We keep form messages only as long as we need them: usually until your question is answered, or until the end of the event season for volunteer and registration details. Then we delete them."]],
+   ["Analytics", ["We use privacy-friendly analytics to count visits and clicks on the membership, donation and sponsorship buttons. It does not identify you personally."]],
+   ["Your choices", ["You can ask to see, correct or delete the information we hold about you, or withdraw your consent, by writing to info@brahminsamajontario.org."]]
+  ]
+ }
+}

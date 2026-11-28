@@ -1,0 +1,23 @@
+import type { Sponsor } from '../content/types';
+
+/** Sponsor logos; each links to the sponsor's website when one is on file. */
+export function SponsorGrid({ sponsors, min = 220, tall = false }: { sponsors: Sponsor[]; min?: number; tall?: boolean }) {
+  return (
+    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 16, gridTemplateColumns: `repeat(auto-fill, minmax(min(${min}px, 100%), 1fr))` }}>
+      {sponsors.map((sp) => {
+        const inner = sp.logo
+          ? <img src={sp.logo} alt={sp.name} loading="lazy" style={{ maxHeight: tall ? 100 : 72, maxWidth: '80%', objectFit: 'contain' }} />
+          : <><span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>Logo placeholder</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--maroon-deep)', lineHeight: 1.15 }}>{sp.name}</span></>;
+        const style: React.CSSProperties = { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, textAlign: 'center', padding: 18, height: tall ? 160 : 128 };
+        return (
+          <li key={sp.name}>
+            {sp.websiteUrl
+              ? <a className="card" href={sp.websiteUrl} target="_blank" rel="noopener noreferrer" style={style} aria-label={`${sp.name} (opens in a new tab)`}>{inner}</a>
+              : <div className="card" style={style}>{inner}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

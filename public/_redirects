@@ -1,0 +1,17 @@
+# Netlify: 301s from the old WordPress URLs, then SPA fallback.
+/upcoming-events                         /events                      301
+/upcoming-events/                        /events                      301
+/upcoming-events/karaoke-night/          /events/karaoke-night        301
+/upcoming-events/bso-event-registration/ /events/registration         301
+/about-us/our-sponsors-2/                /about-us/our-sponsors       301
+/contact-2/                              /contact-us                  301
+/contact-us/                             /contact-us                  301
+/website-disclaimer/                     /website-disclaimer          301
+/get-involved/memberships/               /get-involved/memberships    301
+/get-involved/sponsorship/               /get-involved/sponsorship    301
+/get-involved/donations/                 /get-involved/donations      301
+/get-involved/volunteer/                 /get-involved/volunteer      301
+/about-us/committee/                     /about-us/committee          301
+/about-us/                               /about-us                    301
+/media/                                  /media                       301
+/*                                       /index.html                  200

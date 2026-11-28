@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Committee · Brahmin Samaj of Ontario</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Hind:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF4E6}
+::selection{background:#F4B63F;color:#4B0E1A}
+:focus-visible{outline:3px solid #E9862A;outline-offset:3px;border-radius:6px}
+a{color:#6E1526;text-underline-offset:4px;text-decoration-thickness:1.5px}a:hover{color:#4B0E1A;text-decoration-thickness:2.5px}
+h1,h2,h3{font-family:'Rozha One',Georgia,serif;font-weight:400;color:#4B0E1A;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:'Hind',sans-serif;font-weight:700;font-size:18px;line-height:1;text-decoration:none;border:0;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s,background-color .16s;box-sizing:border-box}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn-primary{background:#E9862A;color:#4B0E1A;box-shadow:0 8px 18px -8px rgba(184,100,26,.7)}.btn-primary:hover{background:#F2973F;color:#4B0E1A}
+.btn-outline{background:transparent;color:#4B0E1A;box-shadow:inset 0 0 0 2px #6E1526}.btn-outline:hover{background:#F3E3C3;color:#4B0E1A}
+.btn-light{background:#FBF4E6;color:#4B0E1A}.btn-light:hover{background:#fff;color:#4B0E1A}
+.btn-ghost-light{background:transparent;color:#FBF4E6;box-shadow:inset 0 0 0 2px rgba(251,244,230,.7)}.btn-ghost-light:hover{background:rgba(251,244,230,.1);color:#fff}
+.card{background:#FFFBF3;border:1px solid #EAD7B2;border-radius:18px;box-sizing:border-box}
+a.card{text-decoration:none;color:inherit;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}a.card:hover{transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(75,14,26,.4);color:inherit}
+.ph{background-color:#EAD3AA;background-image:radial-gradient(circle,#D5B47C 0 1.6px,transparent 2.2px);background-size:18px 18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#4F3826;font-family:'Hind',sans-serif;font-weight:600;font-size:15px;line-height:1.4;padding:18px;box-sizing:border-box;overflow:hidden}
+.ph-dark{background-color:#5A1120;background-image:radial-gradient(circle,#7E2335 0 1.6px,transparent 2.2px);background-size:18px 18px;color:#F1DCC2}
+.bandhani{background-color:#6E1526;background-image:radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#FBF4E6 0 1.6px,transparent 2.2px);background-size:36px 36px;background-position:0 -7px,-7px 0,7px 0,0 7px,0 0}
+.dots-rule{height:14px;background-image:radial-gradient(circle,#B4852A 0 2.4px,transparent 3px);background-size:22px 14px;background-repeat:repeat-x;background-position:center;opacity:.8}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-family:'Hind',sans-serif;font-weight:700;font-size:15px;line-height:1.2}
+.tile-up{background:#F4B63F}.tile-end{background:#EDE4D8}
+.badge-up{background:#E5F0DC;color:#24451A}.badge-end{background:#EDE4D8;color:#55463A}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label,.field legend{font-weight:600;font-size:17px;color:#2B1B15}
+.field input,.field select,.field textarea{font-family:'Hind',sans-serif;font-size:18px;min-height:52px;padding:12px 14px;border:1.5px solid #C9AB82;border-radius:12px;background:#FFFDF8;color:#2B1B15;box-sizing:border-box;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#E9862A;outline:3px solid rgba(233,134,42,.35);outline-offset:0}
+.hint{font-size:15px;color:#66503F}
+.choice{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border:1.5px solid #D9C19B;border-radius:12px;background:#FFFDF8;font-size:17px;cursor:pointer}
+label:has(input:focus-visible){outline:3px solid #E9862A;outline-offset:3px}
+.choice input{width:22px;height:22px;accent-color:#6E1526;margin:0}
+.skip{position:absolute;left:16px;top:-90px;z-index:100;background:#4B0E1A;color:#FBF4E6;padding:12px 18px;border-radius:10px;font-weight:700}.skip:focus{top:12px;color:#FBF4E6}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="font-family:'Hind',system-ui,sans-serif;color:#2B1B15;background:#FBF4E6;font-size:18px;line-height:1.6;min-width:320px;position:relative">
+<a href="#main" class="skip">Skip to content</a>
+<dc-import name="Header" active="about" hint-size="100%,96px"></dc-import>
+<main id="main">
+<section style="background:#6E1526;color:#FBF4E6;position:relative">
+  <div class="wrap" style="padding-top:44px;padding-bottom:64px;display:flex;flex-direction:column;gap:22px">
+    <nav aria-label="Breadcrumb" style="display:flex;flex-wrap:wrap;gap:10px;font-size:16px;font-weight:500"><a href="Main.dc.html" style="color:#F1DCC2">Home</a><span aria-hidden="true" style="color:#C98A6B">/</span><a href="About.dc.html" style="color:#F1DCC2">About Us</a><span aria-hidden="true" style="color:#C98A6B">/</span><span aria-current="page" style="color:#FBF4E6">Committee</span></nav>
+    <h1 style="color:#FBF4E6;font-size:60px;line-height:1.05;max-width:18ch">The {{ term }} committee</h1>
+    <p style="margin:0;font-size:20px;line-height:1.6;color:#F1DCC2;max-width:60ch">Twenty volunteers, elected at the AGM, run every event, payment and photo album. Reach any of them through the samaj office.</p>
+    <div class="field" style="max-width:280px;margin-top:6px">
+      <label for="term" style="color:#FBF4E6">Committee term</label>
+      <select id="term" value="{{ term }}" onChange="{{ pickTerm }}">
+        <sc-for list="{{ terms }}" as="t" hint-placeholder-count="4"><option value="{{ t }}">{{ t }}</option></sc-for>
+      </select>
+    </div>
+  </div>
+  <div class="bandhani" aria-hidden="true" style="height:36px"></div>
+</section>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<section aria-label="{{ g.name }}" style="padding:80px 0 8px">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap">
+      <h2 style="font-size:40px;line-height:1.1">{{ g.name }}</h2>
+      <span style="font-size:17px;color:#66503F">{{ g.count }}</span>
+    </div>
+    <ul style="{{ g.gridStyle }}">
+      <sc-for list="{{ g.people }}" as="m" hint-placeholder-count="4">
+        <li class="card" style="display:flex;flex-direction:column;overflow:hidden">
+          <div class="ph" role="img" aria-label="{{ m.alt }}" style="aspect-ratio:1/1;font-size:14px">Portrait placeholder<br>{{ m.name }}</div>
+          <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px">
+            <h3 style="font-size:23px;line-height:1.15">{{ m.name }}</h3>
+            <p style="margin:0;font-size:17px;font-weight:600;color:#6E1526">{{ m.role }}</p>
+            <a href="Contact.dc.html" style="margin-top:8px;font-size:16px;font-weight:600;min-height:32px;display:inline-flex;align-items:center">Contact via the samaj</a>
+          </div>
+        </li>
+      </sc-for>
+    </ul>
+  </div>
+</section>
+</sc-for>
+<section style="padding:80px 0 112px">
+  <div class="wrap"><div class="dots-rule" aria-hidden="true" style="margin-bottom:48px"></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px">
+      <h2 style="font-size:36px;line-height:1.15;max-width:22ch">Want to help the committee run an event?</h2>
+      <a class="btn btn-primary" href="Volunteer.dc.html">Volunteer with BSO</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 3300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { term: '2026–2027' }; }
+  renderVals() {
+    const P = (name, role) => ({ name, role, alt: 'Portrait of ' + name + ', ' + role });
+    const data = [
+      { name: 'Executive', cols: 4, people: [P('Rushikesh Bhatt', 'President'), P('Hetal Thaker', 'Vice President'), P('Paresh Lheru', 'Secretary'), P('Bhavik Vyas', 'Treasurer')] },
+      { name: 'Committee Members', cols: 6, people: [P('Bindu Ketan Purohit', 'Ex. President'), P('Dr. Sonal Bhatt', 'Committee Member'), P('Harikishan Thakar', 'Committee Member'), P('Vrajesh Bhatt', 'Committee Member'), P('Falguni Joshi', 'Committee Member'), P('Vrunda Upadhyay', 'Committee Member'), P('Anjali Vyas', 'Committee Member'), P('Devang Vyas', 'Committee Member'), P('Jatin Dixit', 'Committee Member'), P('Kalpesh Joshi', 'Committee Member'), P('Jitendra Joshi', 'Committee Member'), P('Samir Joshi', 'Committee Member')] },
+      { name: 'Trustees', cols: 6, people: [P('Tapan Dave', 'Trustee'), P('Kuntal Pathak', 'Trustee'), P('Bhavesh Bhatt', 'Trustee')] },
+      { name: 'Support Team', cols: 6, people: [P('Trupti Vyas', 'Legal Advisor'), P('Harikishan Thakar', 'IT Support')] }
+    ];
+    const groups = data.map((g) => ({
+      ...g,
+      count: g.people.length + (g.people.length === 1 ? ' person' : ' people'),
+      gridStyle: { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '20px', gridTemplateColumns: 'repeat(auto-fill, minmax(' + (g.cols === 4 ? '240px' : '180px') + ', 1fr))' }
+    }));
+    return {
+      groups, term: this.state.term,
+      terms: ['2026–2027', '2025–2026', '2024–2025', '2023–2024'],
+      pickTerm: (e) => this.setState({ term: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

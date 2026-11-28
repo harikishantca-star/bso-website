@@ -1,0 +1,149 @@
+[
+  {
+    "name": "Rushikesh Bhatt",
+    "role": "President",
+    "group": "executive",
+    "term": "2026-2027",
+    "order": 1
+  },
+  {
+    "name": "Hetal Thaker",
+    "role": "Vice President",
+    "group": "executive",
+    "term": "2026-2027",
+    "order": 2
+  },
+  {
+    "name": "Paresh Lheru",
+    "role": "Secretary",
+    "group": "executive",
+    "term": "2026-2027",
+    "order": 3
+  },
+  {
+    "name": "Bhavik Vyas",
+    "role": "Treasurer",
+    "group": "executive",
+    "term": "2026-2027",
+    "order": 4
+  },
+  {
+    "name": "Bindu Ketan Purohit",
+    "role": "Ex. President",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 5
+  },
+  {
+    "name": "Dr. Sonal Bhatt",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 6
+  },
+  {
+    "name": "Harikishan Thakar",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 7
+  },
+  {
+    "name": "Vrajesh Bhatt",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 8
+  },
+  {
+    "name": "Falguni Joshi",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 9
+  },
+  {
+    "name": "Vrunda Upadhyay",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 10
+  },
+  {
+    "name": "Anjali Vyas",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 11
+  },
+  {
+    "name": "Devang Vyas",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 12
+  },
+  {
+    "name": "Jatin Dixit",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 13
+  },
+  {
+    "name": "Kalpesh Joshi",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 14
+  },
+  {
+    "name": "Jitendra Joshi",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 15
+  },
+  {
+    "name": "Samir Joshi",
+    "role": "Committee Member",
+    "group": "committee",
+    "term": "2026-2027",
+    "order": 16
+  },
+  {
+    "name": "Tapan Dave",
+    "role": "Trustee",
+    "group": "trustee",
+    "term": "2026-2027",
+    "order": 17
+  },
+  {
+    "name": "Kuntal Pathak",
+    "role": "Trustee",
+    "group": "trustee",
+    "term": "2026-2027",
+    "order": 18
+  },
+  {
+    "name": "Bhavesh Bhatt",
+    "role": "Trustee",
+    "group": "trustee",
+    "term": "2026-2027",
+    "order": 19
+  },
+  {
+    "name": "Trupti Vyas",
+    "role": "Legal Advisor",
+    "group": "support",
+    "term": "2026-2027",
+    "order": 20
+  },
+  {
+    "name": "Harikishan Thakar",
+    "role": "IT Support",
+    "group": "support",
+    "term": "2026-2027",
+    "order": 21
+  }
+]

@@ -1,0 +1,10 @@
+[
+  { "slug": "karaoke-night", "title": "Karaoke Night", "date": null, "venue": "Venue to be announced", "address": "Greater Toronto Area", "membersOnly": true, "description": "A night of songs for member families." },
+  { "slug": "agm-2027", "title": "Annual General Meeting 2027", "date": null, "dateHint": "April 2027", "venue": "Venue to be announced", "address": "Greater Toronto Area", "membersOnly": true, "description": "Members review the year and elect the committee for the coming term." },
+  { "slug": "navratri-havan-2026", "title": "Navratri Havan", "date": "2026-10-18", "startTime": "09:00", "endTime": "14:00", "venue": "Jeyadurga Devasthanam", "address": "Drew Rd, Mississauga", "membersOnly": true },
+  { "slug": "navratri-garba-2026", "title": "Navratri Garba", "date": "2026-10-16", "startTime": "18:00", "venue": "Dreams Convention Centre", "address": "Hedgedale Rd, Brampton", "membersOnly": true, "description": "A night of garba for BSO member families." },
+  { "slug": "balev-picnic-2026", "title": "Balev Picnic", "date": "2026-08-29", "startTime": "09:30", "endTime": "18:00", "venue": "Earle Bales Park, Picnic Site 1", "address": "Bathurst St, North York", "membersOnly": true },
+  { "slug": "summer-picnic-2026", "title": "Summer Family Fun and Music Masti Picnic", "date": "2026-06-20", "startTime": "10:00", "endTime": "19:00", "venue": "Morningside Park", "address": "Morningside Ave, Scarborough", "membersOnly": true },
+  { "slug": "satyanarayan-pooja-2026", "title": "Satyanarayan Pooja", "date": "2026-05-31", "startTime": "09:00", "venue": "Hindu Sabha Temple", "address": "The Gore Rd, Brampton", "membersOnly": true },
+  { "slug": "agm-2026", "title": "Annual General Meeting", "date": "2026-04-12", "startTime": "09:00", "endTime": "14:00", "venue": "Shringeri Temple", "address": "Brydon Dr, Etobicoke", "membersOnly": true }
+]

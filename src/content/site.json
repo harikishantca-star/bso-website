@@ -1,0 +1,52 @@
+{
+  "name": "Brahmin Samaj of Ontario",
+  "tagline": "Together, we serve to create a better future.",
+  "founded": 1971,
+  "email": "info@brahminsamajontario.org",
+  "mailingAddress": "Gillingham Dr, Brampton",
+  "social": {
+    "facebook": "https://www.facebook.com/brahminsamajontario",
+    "instagram": "https://www.instagram.com/bsoofficial1971/"
+  },
+  "heroSlides": [
+    {
+      "year": 2026,
+      "title": "Committee 2026–27"
+    },
+    {
+      "year": 2025,
+      "title": "Committee 2025–26"
+    },
+    {
+      "year": 2024,
+      "title": "Committee 2024–25"
+    },
+    {
+      "year": 2023,
+      "title": "Committee 2023–24"
+    },
+    {
+      "year": 2022,
+      "title": "Committee 2022–23"
+    },
+    {
+      "year": 2021,
+      "title": "Committee 2021–22"
+    },
+    {
+      "year": 2020,
+      "title": "Committee 2020–21"
+    },
+    {
+      "year": 2019,
+      "title": "Committee 2019–20"
+    }
+  ],
+  "president": {
+    "name": "Rushikesh Bhatt",
+    "term": "2026–2027",
+    "opening": "I am truly grateful to the Brahmin Samaj of Ontario.",
+    "summary": "Rushikesh Bhatt begins his term with thanks, and with a call to unity, tradition and service. He invites every member family to take part in the year ahead."
+  },
+  "siteUrl": "https://www.brahminsamajontario.org"
+}

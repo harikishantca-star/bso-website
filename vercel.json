@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/upcoming-events", "destination": "/events", "permanent": true },
+    { "source": "/upcoming-events/karaoke-night", "destination": "/events/karaoke-night", "permanent": true },
+    { "source": "/upcoming-events/bso-event-registration", "destination": "/events/registration", "permanent": true },
+    { "source": "/about-us/our-sponsors-2", "destination": "/about-us/our-sponsors", "permanent": true },
+    { "source": "/contact-2", "destination": "/contact-us", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }],
+  "headers": [{ "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }]
+}

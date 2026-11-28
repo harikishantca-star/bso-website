@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Events · Brahmin Samaj of Ontario</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Hind:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF4E6}
+::selection{background:#F4B63F;color:#4B0E1A}
+:focus-visible{outline:3px solid #E9862A;outline-offset:3px;border-radius:6px}
+a{color:#6E1526;text-underline-offset:4px;text-decoration-thickness:1.5px}a:hover{color:#4B0E1A;text-decoration-thickness:2.5px}
+h1,h2,h3{font-family:'Rozha One',Georgia,serif;font-weight:400;color:#4B0E1A;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:'Hind',sans-serif;font-weight:700;font-size:18px;line-height:1;text-decoration:none;border:0;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s,background-color .16s;box-sizing:border-box}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn-primary{background:#E9862A;color:#4B0E1A;box-shadow:0 8px 18px -8px rgba(184,100,26,.7)}.btn-primary:hover{background:#F2973F;color:#4B0E1A}
+.btn-outline{background:transparent;color:#4B0E1A;box-shadow:inset 0 0 0 2px #6E1526}.btn-outline:hover{background:#F3E3C3;color:#4B0E1A}
+.btn-light{background:#FBF4E6;color:#4B0E1A}.btn-light:hover{background:#fff;color:#4B0E1A}
+.btn-ghost-light{background:transparent;color:#FBF4E6;box-shadow:inset 0 0 0 2px rgba(251,244,230,.7)}.btn-ghost-light:hover{background:rgba(251,244,230,.1);color:#fff}
+.card{background:#FFFBF3;border:1px solid #EAD7B2;border-radius:18px;box-sizing:border-box}
+a.card{text-decoration:none;color:inherit;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}a.card:hover{transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(75,14,26,.4);color:inherit}
+.ph{background-color:#EAD3AA;background-image:radial-gradient(circle,#D5B47C 0 1.6px,transparent 2.2px);background-size:18px 18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#4F3826;font-family:'Hind',sans-serif;font-weight:600;font-size:15px;line-height:1.4;padding:18px;box-sizing:border-box;overflow:hidden}
+.ph-dark{background-color:#5A1120;background-image:radial-gradient(circle,#7E2335 0 1.6px,transparent 2.2px);background-size:18px 18px;color:#F1DCC2}
+.bandhani{background-color:#6E1526;background-image:radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#F4B63F 0 2.2px,transparent 2.8px),radial-gradient(circle,#FBF4E6 0 1.6px,transparent 2.2px);background-size:36px 36px;background-position:0 -7px,-7px 0,7px 0,0 7px,0 0}
+.dots-rule{height:14px;background-image:radial-gradient(circle,#B4852A 0 2.4px,transparent 3px);background-size:22px 14px;background-repeat:repeat-x;background-position:center;opacity:.8}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-family:'Hind',sans-serif;font-weight:700;font-size:15px;line-height:1.2}
+.tile-up{background:#F4B63F}.tile-end{background:#EDE4D8}
+.badge-up{background:#E5F0DC;color:#24451A}.badge-end{background:#EDE4D8;color:#55463A}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label,.field legend{font-weight:600;font-size:17px;color:#2B1B15}
+.field input,.field select,.field textarea{font-family:'Hind',sans-serif;font-size:18px;min-height:52px;padding:12px 14px;border:1.5px solid #C9AB82;border-radius:12px;background:#FFFDF8;color:#2B1B15;box-sizing:border-box;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#E9862A;outline:3px solid rgba(233,134,42,.35);outline-offset:0}
+.hint{font-size:15px;color:#66503F}
+.choice{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border:1.5px solid #D9C19B;border-radius:12px;background:#FFFDF8;font-size:17px;cursor:pointer}
+label:has(input:focus-visible){outline:3px solid #E9862A;outline-offset:3px}
+.choice input{width:22px;height:22px;accent-color:#6E1526;margin:0}
+.skip{position:absolute;left:16px;top:-90px;z-index:100;background:#4B0E1A;color:#FBF4E6;padding:12px 18px;border-radius:10px;font-weight:700}.skip:focus{top:12px;color:#FBF4E6}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="font-family:'Hind',system-ui,sans-serif;color:#2B1B15;background:#FBF4E6;font-size:18px;line-height:1.6;min-width:320px;position:relative">
+<a href="#main" class="skip">Skip to content</a>
+<dc-import name="Header" active="events" hint-size="100%,96px"></dc-import>
+<main id="main">
+<section style="background:#6E1526;color:#FBF4E6;position:relative">
+  <div class="wrap" style="padding-top:44px;padding-bottom:64px;display:flex;flex-direction:column;gap:22px">
+    <nav aria-label="Breadcrumb" style="display:flex;flex-wrap:wrap;gap:10px;font-size:16px;font-weight:500"><a href="Main.dc.html" style="color:#F1DCC2">Home</a><span aria-hidden="true" style="color:#C98A6B">/</span><span aria-current="page" style="color:#FBF4E6">Events</span></nav>
+    <h1 style="color:#FBF4E6;font-size:60px;line-height:1.05;max-width:18ch">Events for member families</h1>
+    <p style="margin:0;font-size:20px;line-height:1.6;color:#F1DCC2;max-width:60ch">Upcoming gatherings come first, soonest on top. Every event needs a paid membership for the year.</p>
+  </div>
+  <div class="bandhani" aria-hidden="true" style="height:36px"></div>
+</section>
+<section aria-labelledby="up-h" style="padding:64px 0 48px">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <div role="note" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:18px;background:#F4B63F;color:#4B0E1A">
+      <p style="margin:0;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+        All BSO events are for paid members only.
+      </p>
+      <a class="btn" href="Memberships.dc.html" style="background:#4B0E1A;color:#FBF4E6">Pay membership · from $40</a>
+    </div>
+    <h2 id="up-h" style="font-size:44px;line-height:1.1;margin-top:32px">Upcoming</h2>
+    <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px">
+      <sc-for list="{{ upcoming }}" as="e" hint-placeholder-count="2">
+        <li class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding:22px 26px">
+          <div class="{{ e.tileClass }}" style="flex:0 0 92px;height:100px;border-radius:16px;color:#4B0E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:4px">
+            <span style="font-size:14px;font-weight:700">{{ e.mon }}</span>
+            <span style="font-family:'Rozha One',serif;font-size:38px">{{ e.day }}</span>
+          </div>
+          <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px;min-width:0">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <h3 style="font-size:28px;line-height:1.15">{{ e.title }}</h3>
+              <span class="badge {{ e.badgeClass }}">{{ e.badge }}</span>
+            </div>
+            <p style="margin:0;font-size:17px"><strong>{{ e.venue }}</strong> · {{ e.where }}</p>
+            <p style="margin:0;font-size:17px;color:#66503F">{{ e.when }}</p>
+          </div>
+          <div style="flex:0 0 auto;display:flex;gap:10px;flex-wrap:wrap">
+            <sc-if value="{{ e.up }}" hint-placeholder-val="{{ true }}">
+              <a class="btn btn-outline" href="EventDetail.dc.html">Details</a>
+              <a class="btn btn-primary" href="Registration.dc.html">Register</a>
+            </sc-if>
+            <sc-if value="{{ e.ended }}" hint-placeholder-val="{{ false }}">
+              <a class="btn btn-outline" href="EventDetail.dc.html">View event</a>
+            </sc-if>
+          </div>
+        </li>
+      </sc-for>
+    </ul>
+  </div>
+</section>
+<section id="past" aria-labelledby="past-h" style="padding:16px 0 112px">
+  <div class="wrap">
+    <details open="{{ pastOpen }}" style="border-top:1px solid #EAD7B2;padding-top:8px">
+      <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px">
+        <h2 id="past-h" style="font-size:40px;line-height:1.1">Past events <span style="font-family:'Hind',sans-serif;font-size:19px;color:#66503F">· {{ pastCount }} in 2026</span></h2>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#6E1526">Show or hide<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+      </summary>
+      <ul style="list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ past }}" as="e" hint-placeholder-count="6">
+        <li class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding:22px 26px">
+          <div class="{{ e.tileClass }}" style="flex:0 0 92px;height:100px;border-radius:16px;color:#4B0E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:4px">
+            <span style="font-size:14px;font-weight:700">{{ e.mon }}</span>
+            <span style="font-family:'Rozha One',serif;font-size:38px">{{ e.day }}</span>
+          </div>
+          <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:8px;min-width:0">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <h3 style="font-size:28px;line-height:1.15">{{ e.title }}</h3>
+              <span class="badge {{ e.badgeClass }}">{{ e.badge }}</span>
+            </div>
+            <p style="margin:0;font-size:17px"><strong>{{ e.venue }}</strong> · {{ e.where }}</p>
+            <p style="margin:0;font-size:17px;color:#66503F">{{ e.when }}</p>
+          </div>
+          <div style="flex:0 0 auto;display:flex;gap:10px;flex-wrap:wrap">
+            <sc-if value="{{ e.up }}" hint-placeholder-val="{{ true }}">
+              <a class="btn btn-outline" href="EventDetail.dc.html">Details</a>
+              <a class="btn btn-primary" href="Registration.dc.html">Register</a>
+            </sc-if>
+            <sc-if value="{{ e.ended }}" hint-placeholder-val="{{ false }}">
+              <a class="btn btn-outline" href="EventDetail.dc.html">View event</a>
+            </sc-if>
+          </div>
+        </li>
+        </sc-for>
+      </ul>
+    </details>
+  </div>
+</section>
+
+</main>
+<dc-import name="Footer" hint-size="100%,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const M = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    const D = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const fmt12 = (t) => { const [h, m] = t.split(':').map(Number); return ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+    const raw = [
+      { title: 'Karaoke Night', date: null, venue: 'Venue to be announced', where: 'GTA' },
+      { title: 'Annual General Meeting 2027', date: null, month: 'APR', venue: 'Venue to be announced', where: 'GTA' },
+      { title: 'Navratri Havan', date: '2026-10-18', start: '09:00', end: '14:00', venue: 'Jeyadurga Devasthanam', where: 'Drew Rd, Mississauga' },
+      { title: 'Navratri Garba', date: '2026-10-16', start: '18:00', venue: 'Dreams Convention Centre', where: 'Hedgedale Rd, Brampton' },
+      { title: 'Balev Picnic', date: '2026-08-29', start: '09:30', end: '18:00', venue: 'Earle Bales Park, Picnic Site 1', where: 'Bathurst St, North York' },
+      { title: 'Summer Family Fun and Music Masti Picnic', date: '2026-06-20', start: '10:00', end: '19:00', venue: 'Morningside Park', where: 'Morningside Ave, Scarborough' },
+      { title: 'Satyanarayan Pooja', date: '2026-05-31', start: '09:00', venue: 'Hindu Sabha Temple', where: 'The Gore Rd, Brampton' },
+      { title: 'Annual General Meeting', date: '2026-04-12', start: '09:00', end: '14:00', venue: 'Shringeri Temple', where: 'Brydon Dr, Etobicoke' }
+    ];
+    const all = raw.map((e) => {
+      const d = e.date ? new Date(e.date + 'T00:00:00') : null;
+      const up = !d || d >= today;
+      const time = e.start ? fmt12(e.start) + (e.end ? ' to ' + fmt12(e.end) : ' onwards') : '';
+      return {
+        ...e, up, ended: !up, sort: d ? d.getTime() : Infinity,
+        mon: d ? M[d.getMonth()] : (e.month || 'DATE'), day: d ? String(d.getDate()) : 'TBA',
+        when: d ? D[d.getDay()] + ', ' + M[d.getMonth()].charAt(0) + M[d.getMonth()].slice(1).toLowerCase() + ' ' + d.getDate() + ', ' + d.getFullYear() + ' · ' + time : 'Date and time to be announced',
+        badge: up ? 'Upcoming' : 'Ended', badgeClass: up ? 'badge-up' : 'badge-end',
+        tileClass: up ? 'tile-up' : 'tile-end'
+      };
+    });
+    const upcoming = all.filter((e) => e.up).sort((a, b) => a.sort - b.sort);
+    const past = all.filter((e) => e.ended).sort((a, b) => b.sort - a.sort);
+    return { upcoming, past, pastCount: past.length, pastOpen: upcoming.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

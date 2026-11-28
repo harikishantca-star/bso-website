@@ -1,0 +1,85 @@
+{
+  "memberships": [
+    {
+      "id": "family",
+      "name": "Family",
+      "priceCad": 50,
+      "period": "year",
+      "covers": "For one household.",
+      "benefits": [
+        "Entry to every BSO event this year"
+      ],
+      "paymentUrl": "https://square.link/u/REPLACE-family",
+      "featured": true
+    },
+    {
+      "id": "single",
+      "name": "Single",
+      "priceCad": 40,
+      "period": "year",
+      "covers": "For one adult.",
+      "benefits": [
+        "Entry to every BSO event this year"
+      ],
+      "paymentUrl": "https://square.link/u/REPLACE-single"
+    }
+  ],
+  "sponsorships": [
+    {
+      "id": "title-platinum",
+      "name": "Title Platinum",
+      "priceCad": 1500,
+      "period": "year",
+      "covers": "The full year of events",
+      "benefits": [
+        "Logo on the homepage and Our Sponsors page"
+      ],
+      "paymentUrl": "https://square.link/u/REPLACE-title-platinum",
+      "featured": true
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "priceCad": 1000,
+      "period": "year",
+      "covers": "The full year of events",
+      "benefits": [
+        "Logo on the homepage and Our Sponsors page"
+      ],
+      "paymentUrl": "https://square.link/u/REPLACE-diamond"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "priceCad": 500,
+      "period": "year",
+      "covers": "Navratri and Diwali",
+      "benefits": [
+        "Logo on the Our Sponsors page"
+      ],
+      "paymentUrl": "https://square.link/u/REPLACE-gold"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "priceCad": 250,
+      "period": "event",
+      "covers": "One event of your choice",
+      "benefits": [
+        "Thanked on the Our Sponsors page for that event"
+      ],
+      "paymentUrl": "https://square.link/u/REPLACE-silver"
+    }
+  ],
+  "donation": {
+    "suggested": [
+      25,
+      51,
+      101,
+      251
+    ],
+    "paymentUrl": "https://square.link/u/REPLACE-donation"
+  },
+  "debitOnlyNote": false,
+  "benefitsPendingNote": "Further benefits to be confirmed by the committee"
+}

@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-28T15:00:00Z"
+ },
+ "title": "Brahmin Samaj of Ontario website",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4600,
+   "title": "Home",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileMenu.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home \u00b7 phone menu open",
+   "is_interactive": true
+  },
+  "About.dc.html": {
+   "x": 0,
+   "y": 5020,
+   "w": 1440,
+   "h": 2900,
+   "title": "About Us",
+   "expand": "fill"
+  },
+  "Committee.dc.html": {
+   "x": 1520,
+   "y": 5020,
+   "w": 1440,
+   "h": 3300,
+   "title": "Committee",
+   "expand": "fill"
+  },
+  "Sponsors.dc.html": {
+   "x": 3040,
+   "y": 5020,
+   "w": 1440,
+   "h": 2300,
+   "title": "Our Sponsors",
+   "expand": "fill"
+  },
+  "Events.dc.html": {
+   "x": 0,
+   "y": 8740,
+   "w": 1440,
+   "h": 2900,
+   "title": "Events",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EventDetail.dc.html": {
+   "x": 1520,
+   "y": 8740,
+   "w": 1440,
+   "h": 2100,
+   "title": "Event detail",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Registration.dc.html": {
+   "x": 3040,
+   "y": 8740,
+   "w": 1440,
+   "h": 2100,
+   "title": "Event registration",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Memberships.dc.html": {
+   "x": 0,
+   "y": 12060,
+   "w": 1440,
+   "h": 2400,
+   "title": "Memberships",
+   "expand": "fill"
+  },
+  "Sponsorship.dc.html": {
+   "x": 1520,
+   "y": 12060,
+   "w": 1440,
+   "h": 2900,
+   "title": "Sponsorship",
+   "expand": "fill"
+  },
+  "Donations.dc.html": {
+   "x": 3040,
+   "y": 12060,
+   "w": 1440,
+   "h": 2000,
+   "title": "Donations",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Volunteer.dc.html": {
+   "x": 4560,
+   "y": 12060,
+   "w": 1440,
+   "h": 3000,
+   "title": "Volunteer",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Media.dc.html": {
+   "x": 0,
+   "y": 15480,
+   "w": 1440,
+   "h": 2700,
+   "title": "Media",
+   "expand": "fill"
+  },
+  "Album.dc.html": {
+   "x": 1520,
+   "y": 15480,
+   "w": 1440,
+   "h": 1900,
+   "title": "Album + lightbox",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Contact.dc.html": {
+   "x": 3040,
+   "y": 15480,
+   "w": 1440,
+   "h": 2400,
+   "title": "Contact Us",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Disclaimer.dc.html": {
+   "x": 0,
+   "y": 18600,
+   "w": 1440,
+   "h": 2500,
+   "title": "Website Disclaimer",
+   "expand": "fill"
+  },
+  "Privacy.dc.html": {
+   "x": 1520,
+   "y": 18600,
+   "w": 1440,
+   "h": 2500,
+   "title": "Privacy policy",
+   "expand": "fill"
+  },
+  "NotFound.dc.html": {
+   "x": 3040,
+   "y": 18600,
+   "w": 1440,
+   "h": 1300,
+   "title": "404",
+   "expand": "fill"
+  },
+  "Header.dc.html": {
+   "x": 0,
+   "y": 21520,
+   "w": 1440,
+   "h": 120,
+   "title": "Header component",
+   "is_interactive": true
+  },
+  "Footer.dc.html": {
+   "x": 1520,
+   "y": 21520,
+   "w": 1440,
+   "h": 560,
+   "title": "Footer component"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MobileMenu.dc.html",
+  "About.dc.html",
+  "Committee.dc.html",
+  "Sponsors.dc.html",
+  "Events.dc.html",
+  "EventDetail.dc.html",
+  "Registration.dc.html",
+  "Memberships.dc.html",
+  "Sponsorship.dc.html",
+  "Donations.dc.html",
+  "Volunteer.dc.html",
+  "Media.dc.html",
+  "Album.dc.html",
+  "Contact.dc.html",
+  "Disclaimer.dc.html",
+  "Privacy.dc.html",
+  "NotFound.dc.html",
+  "Header.dc.html",
+  "Footer.dc.html"
+ ],
+ "notes": {
+  "home": {
+   "x": 0,
+   "y": -300,
+   "text": "Home",
+   "kind": "title1",
+   "maxW": 1910
+  },
+  "about": {
+   "x": 0,
+   "y": 4720,
+   "text": "About Us",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "events": {
+   "x": 0,
+   "y": 8440,
+   "text": "Events",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "involved": {
+   "x": 0,
+   "y": 11760,
+   "text": "Get Involved",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "media": {
+   "x": 0,
+   "y": 15180,
+   "text": "Media and Contact",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "legal": {
+   "x": 0,
+   "y": 18300,
+   "text": "Legal and system pages",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "parts": {
+   "x": 0,
+   "y": 21220,
+   "text": "Shared components",
+   "kind": "title1",
+   "maxW": 2960
+  }
+ },
+ "designSystems": []
+}
