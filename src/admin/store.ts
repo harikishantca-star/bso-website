@@ -11,9 +11,12 @@ export interface Store {
   currentUser(): Promise<AdminUser | null>;
   onAuthChange(cb: () => void): () => void;
   sendLoginLink(email: string): Promise<{ error?: string; demoSignedIn?: boolean }>;
+  /** Redirects to Google; on return, currentUser() checks the admin list as usual. */
+  signInWithGoogle?(): Promise<{ error?: string }>;
   signOut(): Promise<void>;
   load(): Promise<{ data: Partial<Record<ContentKey, unknown>>; meta: Partial<Record<ContentKey, SavedMeta>> }>;
-  save(key: ContentKey, data: unknown): Promise<SavedMeta>;
+  /** Returns the section as stored, so new list items come back with their database ids. */
+  save(key: ContentKey, data: unknown): Promise<{ data: unknown; meta: SavedMeta }>;
   upload(file: File, folder: string): Promise<string>;
   resetDemo?(): void;
 }
@@ -49,23 +52,29 @@ const supabaseStore: Store = {
     const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: `${window.location.origin}/admin`, shouldCreateUser: false } });
     return error ? { error: error.message.includes('Signups not allowed') ? 'That email is not on the BSO admin list.' : error.message } : {};
   },
+  async signInWithGoogle() {
+    const c = await sb();
+    const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}/admin` } });
+    return error ? { error: error.message } : {};
+  },
   async signOut() { await (await sb()).auth.signOut(); },
   async load() {
     const c = await sb();
-    const { data, error } = await c.from('content').select('key, data, updated_at, updated_by');
-    if (error) throw new Error(error.message);
+    const [content, meta] = await Promise.all([c.rpc('get_site_content'), c.rpc('get_section_meta')]);
+    if (content.error) throw new Error(content.error.message);
+    if (meta.error) throw new Error(meta.error.message);
     return {
-      data: Object.fromEntries((data ?? []).map((r) => [r.key, r.data])),
-      meta: Object.fromEntries((data ?? []).map((r) => [r.key, { updatedAt: r.updated_at as string, updatedBy: r.updated_by as string }])),
+      data: (content.data ?? {}) as Partial<Record<ContentKey, unknown>>,
+      meta: (meta.data ?? {}) as Partial<Record<ContentKey, SavedMeta>>,
     };
   },
   async save(key, data) {
     const c = await sb();
-    const { data: s } = await c.auth.getSession();
-    const row = { key, data, updated_at: new Date().toISOString(), updated_by: s.session?.user.email ?? null };
-    const { error } = await c.from('content').upsert(row);
+    // One transaction in the database: changed rows are updated, new ones added, removed ones deleted.
+    const { data: saved, error } = await c.rpc('save_section', { p_key: key, p_data: data });
     if (error) throw new Error(error.message);
-    return { updatedAt: row.updated_at, updatedBy: row.updated_by ?? undefined };
+    const { data: s } = await c.auth.getSession();
+    return { data: saved, meta: { updatedAt: new Date().toISOString(), updatedBy: s.session?.user.email } };
   },
   async upload(file, folder) {
     const c = await sb();
@@ -93,7 +102,7 @@ const demoStore: Store = {
     writeDemo(key, data);
     const meta = { updatedAt: new Date().toISOString(), updatedBy: sessionStorage.getItem(DEMO_USER) ?? undefined };
     localStorage.setItem(META_KEY, JSON.stringify({ ...readMeta(), [key]: meta }));
-    return meta;
+    return { data, meta };
   },
   async upload(file) {
     if (file.size > 1_500_000) throw new Error('In demo mode photos must be under 1.5 MB. The live portal takes up to 10 MB.');

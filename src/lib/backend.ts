@@ -23,13 +23,17 @@ export function writeDemo(key: ContentKey, data: unknown) {
   window.dispatchEvent(new Event('bso-content-changed'));
 }
 
-/** Reads every content row with one plain REST call, so the public site never loads the Supabase SDK. */
+/**
+ * Reads all content with one plain REST call to get_site_content(), so the public site never
+ * loads the Supabase SDK. The database returns {} until it is seeded; the built-in content shows then.
+ */
 export async function loadLive(): Promise<LiveContent> {
   if (MODE === 'demo') return readDemo();
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/content?select=key,data`, {
-    headers: { apikey: SUPABASE_ANON_KEY!, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_site_content`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY!, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+    body: '{}',
   });
   if (!res.ok) throw new Error(`content ${res.status}`);
-  const rows = (await res.json()) as { key: ContentKey; data: unknown }[];
-  return Object.fromEntries(rows.map((r) => [r.key, r.data])) as LiveContent;
+  return (await res.json()) as LiveContent;
 }

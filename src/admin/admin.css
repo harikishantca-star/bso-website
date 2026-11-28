@@ -169,3 +169,7 @@
 .a-savebar .a-btn-text { color: var(--cream); }
 .a-savebar .a-btn-text:hover { background: rgb(251 244 230 / 0.1); }
 .a-savebar .a-btn-primary:disabled { opacity: 0.45; }
+
+/* "or" divider between Google and email sign-in */
+.a-or { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--muted); font-size: 14px; }
+.a-or::before, .a-or::after { content: ""; flex: 1; height: 1px; background: #e2d3b8; }
