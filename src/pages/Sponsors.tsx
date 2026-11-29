@@ -25,7 +25,7 @@ export default function Sponsors() {
         return (
           <section key={g.name} aria-labelledby={`t-${g.tiers[0]}`} style={{ paddingTop: 80 }}>
             <div className="wrap stack" style={{ gap: 26 }}>
-              <div className="row" style={{ alignItems: 'baseline', justifyContent: 'space-between', gap: '12px 24px', borderBottom: '1px solid var(--sand-line)', paddingBottom: 18 }}>
+              <div className="row" style={{ alignItems: 'baseline', justifyContent: 'space-between', gap: '12px 24px', borderBottom: '1px solid var(--color-border)', paddingBottom: 18 }}>
                 <h2 id={`t-${g.tiers[0]}`}>{g.name}</h2>
                 <span className="muted" style={{ fontSize: 17 }}>{g.covers} {term}</span>
               </div>
@@ -43,9 +43,9 @@ export default function Sponsors() {
         <div className="wrap">
           <div className="bandhani silk" style={{ borderRadius: 28, padding: 'clamp(14px, 2.4vw, 28px)' }}>
             <Silk />
-            <div className="row silk" style={{ background: 'var(--maroon)', borderRadius: 20, padding: 'clamp(28px, 4vw, 48px)', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+            <div className="row silk" style={{ background: 'var(--color-primary-surface)', borderRadius: 20, padding: 'clamp(28px, 4vw, 48px)', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
               <Silk />
-              <h2 style={{ color: 'var(--cream)', maxWidth: '20ch' }}>Put your business in front of the samaj</h2>
+              <h2 style={{ color: 'var(--color-text-inverse)', maxWidth: '20ch' }}>Put your business in front of the samaj</h2>
               <Link className="btn btn-primary" to="/get-involved/sponsorship">See sponsorship tiers</Link>
             </div>
           </div>

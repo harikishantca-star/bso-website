@@ -35,10 +35,10 @@ export default function About() {
       <section aria-labelledby="val-h" style={{ paddingBottom: 96 }}>
         <div className="wrap">
           <h2 id="val-h" style={{ marginBottom: 28 }}>What the samaj does</h2>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid var(--sand-line)' }}>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid var(--color-border)' }}>
             {VALUES.map(([t, d]) => (
-              <li key={t} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 48px', alignItems: 'baseline', padding: '34px 0', borderTop: '1px solid var(--sand-line)' }}>
-                <h3 style={{ flex: '1 1 340px', fontSize: 'clamp(30px, 3.4vw, 40px)', color: 'var(--maroon)' }}>{t}</h3>
+              <li key={t} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 48px', alignItems: 'baseline', padding: '34px 0', borderTop: '1px solid var(--color-border)' }}>
+                <h3 style={{ flex: '1 1 340px', fontSize: 'clamp(30px, 3.4vw, 40px)', color: 'var(--color-primary)' }}>{t}</h3>
                 <p className="lede" style={{ flex: '1.4 1 420px' }}>{d}</p>
               </li>
             ))}
@@ -51,8 +51,8 @@ export default function About() {
           <Photo src={p.photo} alt={`Portrait of ${p.name}, President`} label={p.name} style={{ flex: '0 1 340px', aspectRatio: '4 / 5', borderRadius: 22, minWidth: 240 }} />
           <div className="stack" style={{ flexGrow: 1.4 }}>
             <h2 id="pm-h">The President’s message</h2>
-            <p className="muted" style={{ fontSize: 17 }}><strong style={{ color: 'var(--ink)' }}>{p.name}</strong> · President, {p.term}</p>
-            <blockquote style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 2.6vw, 30px)', lineHeight: 1.3, color: 'var(--maroon)' }}>“{p.opening}”</blockquote>
+            <p className="muted" style={{ fontSize: 17 }}><strong style={{ color: 'var(--color-text-primary)' }}>{p.name}</strong> · President, {p.term}</p>
+            <blockquote style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 2.6vw, 30px)', lineHeight: 1.3, color: 'var(--color-primary)' }}>“{p.opening}”</blockquote>
             {p.message ? p.message.split('\n\n').map((para) => <p key={para.slice(0, 20)} className="lede">{para}</p>)
               : <p className="dashed-box lede">{p.summary}</p>}
             <Link className="btn btn-primary" to="/about-us/committee" style={{ alignSelf: 'flex-start' }}>Meet the Committee</Link>

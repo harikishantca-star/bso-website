@@ -5,4 +5,4 @@
 .wide { grid-column: span 2; }
 .btn { all: unset; display: block; width: 100%; height: 100%; cursor: pointer; border-radius: 16px; overflow: hidden; }
 .btn:hover :global(.zoom) { transform: scale(1.03); }
-.btn:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+.btn:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }

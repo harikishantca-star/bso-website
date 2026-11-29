@@ -83,9 +83,9 @@ export default function EventDetail() {
           </div>
           {!tbd && (
             <div className="stack" style={{ gap: 14 }}>
-              <div role="img" aria-label={`Map of ${e.venue}, ${e.address}`} style={{ aspectRatio: '4 / 3', borderRadius: 22, backgroundColor: '#efe3cb', backgroundImage: 'linear-gradient(#e0cfae 2px, transparent 2px), linear-gradient(90deg, #e0cfae 2px, transparent 2px)', backgroundSize: '56px 56px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, color: 'var(--maroon)' }}>
-                  <Icon name="pin" size={44} stroke={2} /><span style={{ background: 'var(--cream-card)', padding: '4px 10px', borderRadius: 8, fontSize: 15, fontWeight: 700, color: 'var(--maroon-deep)' }}>{e.venue}</span>
+              <div role="img" aria-label={`Map of ${e.venue}, ${e.address}`} style={{ aspectRatio: '4 / 3', borderRadius: 22, backgroundColor: 'var(--color-surface-secondary)', backgroundImage: 'linear-gradient(var(--color-border) 2px, transparent 2px), linear-gradient(90deg, var(--color-border) 2px, transparent 2px)', backgroundSize: '56px 56px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, color: 'var(--color-primary)' }}>
+                  <Icon name="pin" size={44} stroke={2} /><span style={{ background: 'var(--color-surface)', padding: '4px 10px', borderRadius: 8, fontSize: 15, fontWeight: 700, color: 'var(--color-primary-hover)' }}>{e.venue}</span>
                 </span>
               </div>
               <a className="btn btn-outline" href={mapLink(e)} target="_blank" rel="noopener noreferrer" style={{ alignSelf: 'flex-start' }}>Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span></a>

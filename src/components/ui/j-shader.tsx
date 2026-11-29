@@ -1,4 +1,4 @@
-// "Silk" shader, from the 21st.dev Shader Builder, recoloured to the BSO maroons.
+// "Silk" shader, from the 21st.dev Shader Builder, recoloured to the BSO heritage reds.
 // No dependencies: plain WebGL. Two ways to use it:
 //   <ShaderBackground className="…" />   one canvas that fills its parent
 //   <SilkProvider> + <Silk />            one shared silk seen through many maroon areas (see ../Silk.tsx)
@@ -198,10 +198,11 @@ void main() {
 const hex = (h: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number];
 
 /**
- * The BSO maroons, darkest to lightest and back. Light folds stay at or below #86203A, so cream
- * text keeps 8:1 and marigold 5:1 everywhere on the silk, as on flat maroon.
+ * The deep heritage reds, darkest to lightest and back (#70000E to #9E0015). Brighter red is kept
+ * for buttons and text; large surfaces stay deep, so white text keeps 9:1 and gold labels 4.7:1
+ * everywhere on the silk.
  */
-export const SILK_COLORS = ['#4B0E1A', '#5C1222', '#6E1526', '#86203A', '#6E1526'].map(hex);
+export const SILK_COLORS = ['#70000E', '#7D0010', '#8B0012', '#9E0015', '#8B0012'].map(hex);
 
 export const UNIFORMS = {
   colors: [...SILK_COLORS, ...Array(8 - SILK_COLORS.length).fill(SILK_COLORS.at(-1))] as [number, number, number][],

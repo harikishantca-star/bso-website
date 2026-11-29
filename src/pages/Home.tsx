@@ -56,7 +56,7 @@ export default function Home() {
             <span className={`${s.flourish} ${s.flourishEnd}`} aria-hidden="true" />
           </div>
           <h1 id="hero-h" className={s.headline}>
-            <span>Rooted in tradition.</span> <span>United in community.</span>
+            <span>Rooted in tradition.</span> <span className={s.headlineQuiet}>United in community.</span>
           </h1>
           <div className={s.lead}>
             <p>A home for Brahmin families across the GTA, since {site.founded}.</p>
@@ -97,7 +97,7 @@ export default function Home() {
             <blockquote className={s.quote}>“{p.opening}”</blockquote>
             <p className="lede">{p.summary}</p>
             <div className="row" style={{ alignItems: 'center', gap: 16 }}>
-              <p className="muted" style={{ fontSize: 17 }}><strong style={{ color: 'var(--ink)' }}>{p.name}</strong> · President, {p.term}</p>
+              <p className="muted" style={{ fontSize: 17 }}><strong style={{ color: 'var(--color-text-primary)' }}>{p.name}</strong> · President, {p.term}</p>
               <Link to="/about-us#president" style={{ fontWeight: 700, fontSize: 17 }}>Read the full message</Link>
             </div>
           </div>

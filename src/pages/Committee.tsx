@@ -29,7 +29,7 @@ export default function Committee() {
         intro={`${people} volunteers, elected at the AGM, run every event, payment and photo album. Reach any of them through the samaj office.`}>
         {terms.length > 1 && (
           <div className="field" style={{ maxWidth: 280, marginTop: 6 }}>
-            <label htmlFor="term" style={{ color: 'var(--cream)' }}>Committee term</label>
+            <label htmlFor="term" style={{ color: 'var(--color-text-inverse)' }}>Committee term</label>
             <select id="term" value={term} onChange={(e) => setTerm(e.target.value)}>
               {terms.map((t) => <option key={t} value={t}>{display(t)}</option>)}
             </select>

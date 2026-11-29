@@ -53,7 +53,7 @@ export default function Contact() {
               {site.phone && <div><dt style={{ fontWeight: 700 }}>Phone</dt><dd style={{ margin: 0 }}><a href={`tel:${site.phone}`}>{site.phone}</a></dd></div>}
             </dl>
             <iframe title={`Map of ${site.mailingAddress}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(site.mailingAddress)}&z=13&output=embed`}
-              loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ border: 0, width: '100%', aspectRatio: '4 / 3', borderRadius: 22, background: '#efe3cb' }} />
+              loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ border: 0, width: '100%', aspectRatio: '4 / 3', borderRadius: 22, background: 'var(--color-surface-secondary)' }} />
             <a className="btn btn-outline" href={mapHref} target="_blank" rel="noopener noreferrer" style={{ alignSelf: 'flex-start' }}>Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span></a>
             <div className="row">
               <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ padding: '0 20px' }}><FacebookMark size={20} />Facebook</a>

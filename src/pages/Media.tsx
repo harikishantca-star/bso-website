@@ -16,8 +16,8 @@ export default function Media() {
         return (
           <section key={y} aria-labelledby={`y-${y}`} style={{ paddingTop: 80 }}>
             <div className="wrap stack" style={{ gap: 26 }}>
-              <div className="row" style={{ alignItems: 'baseline', gap: 16, borderBottom: '1px solid var(--sand-line)', paddingBottom: 14 }}>
-                <h2 id={`y-${y}`} style={{ fontSize: 'clamp(48px, 6vw, 64px)', lineHeight: 1, color: 'var(--saffron)' }}>{y}</h2>
+              <div className="row" style={{ alignItems: 'baseline', gap: 16, borderBottom: '1px solid var(--color-border)', paddingBottom: 14 }}>
+                <h2 id={`y-${y}`} style={{ fontSize: 'clamp(48px, 6vw, 64px)', lineHeight: 1, color: 'var(--color-primary)' }}>{y}</h2>
                 <span className="muted" style={{ fontSize: 18 }}>{list.length === 1 ? '1 album' : `${list.length} albums`}</span>
               </div>
               <GalleryGrid albums={list} />
@@ -27,7 +27,7 @@ export default function Media() {
       })}
       <section style={{ padding: '96px 0 112px' }}>
         <div className="wrap">
-          <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between', gap: '16px 32px', padding: '28px 32px', borderRadius: 20, background: 'var(--sand)' }}>
+          <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between', gap: '16px 32px', padding: '28px 32px', borderRadius: 20, background: 'var(--color-surface-secondary)' }}>
             <p style={{ maxWidth: '62ch' }}>See yourself or your child in a photo you would like taken down? Tell us which album and we will remove it.</p>
             <Link className="btn btn-outline" to="/contact-us?topic=Other">Ask to remove a photo</Link>
           </div>
