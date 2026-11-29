@@ -70,11 +70,13 @@ export interface Gallery {
   photos: string[];
   photoCount?: number; // used for placeholders until photos are uploaded
   videoUrl?: string;
+  downloadUrl?: string; // link to download the whole album (Google Drive, Dropbox, a .zip)
 }
 
 export interface SiteSettings {
   name: string;
   logo?: string; // uploaded in the admin portal; the "BSO" initials stand in until then
+  historyPhoto?: string; // the "Our history" photo on the About page
   tagline: string;
   founded: number;
   email: string;

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useContent } from '../content/ContentContext';
 import { Lightbox } from '../components/Lightbox';
 import { PageHead } from '../components/PageHead';
+import { Icon } from '../components/Icon';
 import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
 import NotFound from './NotFound';
@@ -30,6 +31,13 @@ export default function Album() {
       <section aria-label="Photos" className="cultural-section" style={{ padding: '64px 0 112px' }}>
         <SectionArtwork scene="media" />
         <div className="wrap">
+          {g.downloadUrl && (
+            <div className="row" style={{ justifyContent: 'flex-end', marginBottom: 24 }}>
+              <a className="btn btn-primary" href={g.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label={`Download the ${title} album (opens in a new tab)`}>
+                <Icon name="download" size={18} /> Download album
+              </a>
+            </div>
+          )}
           {video && <div style={{ aspectRatio: '16 / 9', marginBottom: 24, borderRadius: 18, overflow: 'hidden' }}><iframe src={video} title={`${title} video`} allowFullScreen loading="lazy" style={{ border: 0, width: '100%', height: '100%' }} /></div>}
           <ul className={s.grid}>
             {photos.map((p, k) => (
