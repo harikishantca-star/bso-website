@@ -132,6 +132,14 @@ begin
   if not exists (select 1 from public.events where slug = 'rls-new-event') then raise exception 'FAIL: new event not added'; end if;
   saved := public.save_section('events', (select jsonb_agg(e) from jsonb_array_elements(saved) e where e ->> 'slug' <> 'rls-new-event'));
   if exists (select 1 from public.events where slug = 'rls-new-event') then raise exception 'FAIL: removed event still there'; end if;
+  -- The logo: saved, served to the site, and removed again.
+  saved := public.save_section('site', (public.get_site_content() -> 'site') || '{"logo":"https://example.com/logo.svg"}');
+  if saved ->> 'logo' is distinct from 'https://example.com/logo.svg'
+     or public.get_site_content() #>> '{site,logo}' is distinct from 'https://example.com/logo.svg' then
+    raise exception 'FAIL: logo not saved';
+  end if;
+  saved := public.save_section('site', saved - 'logo');
+  if saved ? 'logo' then raise exception 'FAIL: logo not removed'; end if;
   raise notice 'pass: admin edits, adds and removes, and every change is logged';
 end $t$;
 

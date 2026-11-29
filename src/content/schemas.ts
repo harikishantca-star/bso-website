@@ -42,7 +42,7 @@ export const schemas: Record<ContentKey, z.ZodTypeAny> = {
     debitOnlyNote: z.boolean(), benefitsPendingNote: z.string(),
   }),
   site: z.object({
-    name: z.string().min(1), tagline: z.string().min(1), founded: z.number().int(), email: z.string().email(), phone: opt(z.string()), mailingAddress: z.string().min(1),
+    name: z.string().min(1), logo: opt(z.string()), tagline: z.string().min(1), founded: z.number().int(), email: z.string().email(), phone: opt(z.string()), mailingAddress: z.string().min(1),
     social: z.object({ facebook: url, instagram: url }),
     heroSlides: z.array(z.object({ year: z.number().int(), title: z.string().min(1), image: opt(z.string()) })).min(1),
     president: z.object({ name: z.string().min(1), term: z.string().min(1), photo: opt(z.string()), opening: z.string().min(1), summary: z.string().min(1), message: opt(z.string()) }),

@@ -17,8 +17,10 @@ export function Seo({ title, description, path, jsonLd }: Props) {
       <meta property="og:title" content={full} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={`${site.siteUrl}/og-image.png`} />
-      <meta name="twitter:card" content="summary_large_image" />
+      {/* Link previews use the uploaded logo (a square image, so the small card style). */}
+      {site.logo && <meta property="og:image" content={site.logo} />}
+      {site.logo && <meta property="og:image:alt" content={`${site.name} logo`} />}
+      <meta name="twitter:card" content={site.logo ? 'summary' : 'summary_large_image'} />
       {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </Helmet>
   );

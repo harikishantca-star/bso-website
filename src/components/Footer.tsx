@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom';
 import { useContent } from '../content/ContentContext';
 import { FacebookMark, InstagramMark } from './Icon';
+import { Logo } from './Logo';
+import { Silk } from './Silk';
 import s from './Footer.module.css';
 
 export function Footer() {
   const { site } = useContent();
   const year = new Date().getFullYear();
   return (
-    <footer className={s.footer}>
+    <footer className={`${s.footer} silk`}>
+      <Silk />
       <div className={s.strip} aria-hidden="true" />
       <div className={s.top}>
         <div className={s.brand}>
-          <div className={s.mark}><span className={s.disc} aria-hidden="true">BSO</span><span>Brahmin Samaj<br />of Ontario</span></div>
+          <div className={s.mark}><Logo tone="dark" className={s.disc} /><span>Brahmin Samaj<br />of Ontario</span></div>
           <p className={s.tagline}>{site.tagline}</p>
           <p className={s.about}>A volunteer-run non-profit serving Brahmin families in the Greater Toronto Area since {site.founded}.</p>
         </div>

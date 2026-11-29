@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useContent } from '../content/ContentContext';
 import { Icon, PauseIcon, PlayIcon } from './Icon';
 import { Lightbox } from './Lightbox';
+import { Silk } from './Silk';
 import s from './CommitteeCarousel.module.css';
 
 const INTERVAL = 7000;
@@ -116,7 +117,8 @@ export function CommitteeCarousel() {
           ))}
         </div>
 
-        <div className={s.bar}>
+        <div className={`${s.bar} silk`}>
+          <Silk />
           <p className={s.caption} aria-live={paused ? 'polite' : 'off'}>
             <span className={s.title}>{current.title}</span>
             <span className={s.count}><span className="sr-only">Photo </span>{pad(i + 1)}<span aria-hidden="true"> / </span><span className="sr-only"> of </span>{pad(n)}</span>
