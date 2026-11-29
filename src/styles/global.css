@@ -138,6 +138,15 @@ a.card:hover .zoom { transform: scale(1.03); }
   background-size: 36px 36px;
   background-position: 0 -7px, -7px 0, 7px 0, 0 7px, 0 0;
 }
+/* Logo (components/Logo.tsx): the uploaded logo, or the BSO initials until one is uploaded. */
+.logo, .logo-mark { --size: var(--logo-size, 52px); width: var(--size); height: var(--size); flex: 0 0 auto; border-radius: 50%; }
+.logo { display: grid; place-items: center; }
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+.logo--dark { background: var(--cream); padding: calc(var(--size) * 0.1); }
+.logo-mark { display: grid; place-items: center; font-family: var(--font-display); font-size: calc(var(--size) * 0.36); line-height: 1; }
+.logo-mark--light { background: var(--maroon); color: var(--marigold); box-shadow: inset 0 0 0 calc(var(--size) * 0.06) var(--maroon), inset 0 0 0 calc(var(--size) * 0.095) var(--marigold); }
+.logo-mark--dark { background: var(--cream); color: var(--maroon); }
+
 /* Silk: a maroon area that shows the site's one moving silk (see components/Silk.tsx).
    The element keeps its maroon background as the fallback; the canvas sits behind its content. */
 .silk { position: relative; isolation: isolate; }

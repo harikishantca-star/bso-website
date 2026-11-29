@@ -47,7 +47,7 @@
 @media (max-width: 800px) { .a-login { grid-template-columns: 1fr; grid-template-rows: 90px 1fr; } }
 .a-brand { display: flex; align-items: center; gap: 12px; color: var(--maroon-deep); font-weight: 700; line-height: 1.15; text-decoration: none; margin-bottom: 28px; }
 .a-brand small { display: block; font-weight: 500; color: var(--muted); font-size: 14px; }
-.a-disc { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%; background: var(--maroon); color: var(--marigold); display: grid; place-items: center; font-family: var(--font-display); font-size: 16px; box-shadow: inset 0 0 0 2px var(--maroon), inset 0 0 0 3.5px var(--marigold); }
+.a-disc { --logo-size: 44px; }
 
 /* Shell */
 .a-shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
@@ -55,7 +55,6 @@
 .a-side-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 18px 8px; }
 .a-brand-side { color: var(--cream); margin: 0; }
 .a-brand-side:hover { color: #fff; text-decoration: none; }
-.a-brand-side .a-disc { background: var(--cream); color: var(--maroon); box-shadow: none; }
 .a-menu-btn { display: none; }
 .a-nav { display: flex; flex-direction: column; gap: 2px; padding: 12px; flex: 1; }
 .a-nav a, .a-nav button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #ecd8c4; text-decoration: none; font: 600 15px var(--font-body); background: none; border: 0; cursor: pointer; text-align: left; }
@@ -126,7 +125,8 @@
 .a-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .a-image { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .a-thumb { width: 120px; height: 90px; border-radius: 10px; overflow: hidden; background: #efe2c8; display: grid; place-items: center; font-size: 12px; color: var(--muted); flex: 0 0 auto; }
-.a-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.a-thumb { position: relative; }
+.a-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* the whole image, as the site shows it */
 .a-image-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .a-photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
 .a-photo-grid li { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #efe2c8; }

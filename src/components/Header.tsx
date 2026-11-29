@@ -1,19 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Icon } from './Icon';
+import { Logo } from './Logo';
 import { NAV } from './nav';
 import { track } from '../lib/analytics';
 import { useContent } from '../content/ContentContext';
 import { cad } from '../lib/price';
 
 import s from './Header.module.css';
-
-export function Logo() {
-  const [failed, setFailed] = useState(false);
-  // Drop the real logo at public/logo.png; the initials stand in until then.
-  return failed ? <span className={s.logoFallback} aria-hidden="true">BSO</span>
-    : <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" className={s.logo} onError={() => setFailed(true)} width={52} height={52} />;
-}
 
 export function Header() {
   const { pricing } = useContent();
@@ -41,7 +35,7 @@ export function Header() {
     <header className={s.header}>
       <div className={s.bar}>
         <Link to="/" className={s.brand} aria-label="Brahmin Samaj of Ontario, home">
-          <Logo />
+          <Logo className={s.brandLogo} />
           <span className={s.name}><strong>Brahmin Samaj of Ontario</strong><span>Since 1971 · Greater Toronto Area</span></span>
         </Link>
 

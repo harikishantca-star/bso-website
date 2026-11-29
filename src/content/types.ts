@@ -74,6 +74,7 @@ export interface Gallery {
 
 export interface SiteSettings {
   name: string;
+  logo?: string; // uploaded in the admin portal; the "BSO" initials stand in until then
   tagline: string;
   founded: number;
   email: string;

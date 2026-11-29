@@ -56,16 +56,16 @@ function ImageInput({ value, onChange, folder, label }: { value?: string; onChan
   const ref = useRef<HTMLInputElement>(null);
   const pick = async (file?: File) => {
     if (!file) return;
-    if (!file.type.startsWith('image/')) { setErr('Choose a JPG, PNG or WebP photo'); return; }
+    if (!file.type.startsWith('image/')) { setErr('Choose an image file: JPG, PNG, WebP or SVG'); return; }
     setBusy(true); setErr(undefined);
     try { onChange(await store.upload(file, folder)); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); if (ref.current) ref.current.value = ''; }
   };
   return (
     <div className="a-image">
-      <div className="a-thumb">{value ? <img src={value} alt="" /> : <span>No photo yet</span>}</div>
+      <div className="a-thumb">{value ? <img src={value} alt="" /> : <span>None yet</span>}</div>
       <div className="a-image-actions">
         <input ref={ref} type="file" accept="image/*" className="a-file" aria-label={`Upload ${label}`} onChange={(e) => pick(e.target.files?.[0])} />
-        <button type="button" className="a-btn a-btn-quiet" onClick={() => ref.current?.click()} disabled={busy}>{busy ? 'Uploading…' : value ? 'Replace photo' : 'Upload photo'}</button>
+        <button type="button" className="a-btn a-btn-quiet" onClick={() => ref.current?.click()} disabled={busy}>{busy ? 'Uploading…' : `${value ? 'Replace' : 'Upload'} ${label.toLowerCase()}`}</button>
         {value && <button type="button" className="a-btn a-btn-text" onClick={() => onChange(undefined)}>Remove</button>}
         {err && <p className="a-err">{err}</p>}
       </div>

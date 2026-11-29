@@ -4,6 +4,7 @@ import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { bundled, CONTENT_KEYS, type ContentBundle, type ContentKey } from '../content';
 import { schemas } from '../content/schemas';
 import { Icon } from '../components/Icon';
+import { Logo, SiteIcon } from '../components/Logo';
 import { Fields, setIn, type Errors, type Obj } from './FormEngine';
 import { isObj, SECTIONS, type SectionDef } from './sections';
 import { store, type AdminUser, type SavedMeta } from './store';
@@ -25,6 +26,7 @@ export default function AdminApp() {
   return (
     <div className="adm">
       <Helmet><title>BSO admin</title><meta name="robots" content="noindex" /></Helmet>
+      <SiteIcon />
       {user === undefined ? <div className="a-center"><p>Loading…</p></div>
         : user === null ? <Login error={authError} />
         : <Portal user={user} />}
@@ -54,7 +56,7 @@ function Login({ error }: { error?: string }) {
     <div className="a-login">
       <div className="a-login-art bandhani" aria-hidden="true" />
       <main className="a-login-card">
-        <div className="a-brand"><span className="a-disc">BSO</span><span>Brahmin Samaj of Ontario<small>Website admin</small></span></div>
+        <div className="a-brand"><Logo className="a-disc" /><span>Brahmin Samaj of Ontario<small>Website admin</small></span></div>
         {state.sent ? (
           <div role="status" className="a-stack">
             <h1>Check your email</h1>
@@ -121,7 +123,7 @@ function Portal({ user }: { user: AdminUser }) {
     <div className="a-shell">
       <aside className={`a-side ${menu ? 'is-open' : ''}`}>
         <div className="a-side-top">
-          <Link to="/admin" className="a-brand a-brand-side" onClick={() => setMenu(false)}><span className="a-disc">BSO</span><span>Website admin</span></Link>
+          <Link to="/admin" className="a-brand a-brand-side" onClick={() => setMenu(false)}><Logo tone="dark" className="a-disc" /><span>Website admin</span></Link>
           <button type="button" className="a-menu-btn" aria-expanded={menu} aria-controls="a-nav" onClick={() => setMenu(!menu)}><Icon name={menu ? 'close' : 'menu'} size={18} />{menu ? 'Close' : 'Menu'}</button>
         </div>
         <nav id="a-nav" aria-label="Admin sections" className="a-nav">
@@ -283,6 +285,8 @@ function Editor({ def, ctx }: { def: SectionDef; ctx: EditorCtx }) {
     try {
       const { data, meta } = await store.save(k, r.data);
       ctx.saved(k, data, meta);
+      // Refresh the site-wide content, so a new logo shows in the portal's own header straight away.
+      window.dispatchEvent(new Event('bso-content-changed'));
       setErrors({});
       setStatus({ kind: 'ok', text: 'Saved. The website shows it now.' });
     } catch (e) {
