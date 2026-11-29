@@ -1,6 +1,7 @@
 import { useContent } from '../content/ContentContext';
 import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
+import { SectionArtwork } from '../components/artwork';
 
 export default function Legal({ doc }: { doc: 'disclaimer' | 'privacy' }) {
   const { legal } = useContent();
@@ -11,6 +12,8 @@ export default function Legal({ doc }: { doc: 'disclaimer' | 'privacy' }) {
     <>
       <Seo path={path} title={d.title} description={d.intro} />
       <PageHead trail={[{ label: d.title }]} title={d.title} intro={d.intro} />
+      <div className="cultural-section">
+      <SectionArtwork scene="legal" />
       <div className="wrap" style={{ display: 'flex', flexWrap: 'wrap', gap: '40px 72px', padding: '64px var(--gutter) 112px', alignItems: 'flex-start' }}>
         <nav aria-label="On this page" style={{ flex: '0 1 280px', position: 'sticky', top: 110 }}>
           <h2 style={{ fontFamily: 'var(--font-body)', fontSize: 16, fontWeight: 700, color: 'var(--color-text-secondary)', marginBottom: 8 }}>On this page</h2>
@@ -27,6 +30,7 @@ export default function Legal({ doc }: { doc: 'disclaimer' | 'privacy' }) {
             </section>
           ))}
         </article>
+      </div>
       </div>
     </>
   );

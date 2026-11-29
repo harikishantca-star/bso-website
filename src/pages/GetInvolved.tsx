@@ -3,6 +3,7 @@ import { useContent } from '../content/ContentContext';
 import { cad } from '../lib/price';
 import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
+import { SectionArtwork } from '../components/artwork';
 
 export default function GetInvolved() {
   const { pricing } = useContent();
@@ -18,7 +19,8 @@ export default function GetInvolved() {
     <>
       <Seo path="/get-involved" title="Get Involved" description="Join, sponsor, donate to or volunteer with the Brahmin Samaj of Ontario." />
       <PageHead trail={[{ label: 'Get Involved' }]} title="Four ways to be part of the samaj" />
-      <section className="section">
+      <section className="section cultural-section">
+        <SectionArtwork scene="ways" />
         <div className="wrap">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 20 }}>
             {ways.map((w) => (

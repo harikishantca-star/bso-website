@@ -7,6 +7,7 @@ import { Consent, Honeypot, PrivacyLink, RadioGroup, Sent, SubmitRow, TextField,
 import { FacebookMark, InstagramMark } from '../components/Icon';
 import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
+import { SectionArtwork } from '../components/artwork';
 
 export default function Contact() {
   const { site } = useContent();
@@ -21,7 +22,8 @@ export default function Contact() {
       <Seo path="/contact-us" title="Contact Us" description="Contact the Brahmin Samaj of Ontario committee about events, membership, sponsorship or matrimonial inquiries." />
       <PageHead trail={[{ label: 'Contact Us' }]} title="Write to the committee"
         intro="Questions about an event, membership, sponsorship or a matrimonial inquiry? Pick a topic so your message reaches the right person." />
-      <section style={{ padding: '72px 0 112px' }}>
+      <section className="cultural-section" style={{ padding: '72px 0 clamp(112px, 14vw, 200px)' }}>
+        <SectionArtwork scene="contact" />
         <div className="wrap split" style={{ alignItems: 'flex-start', gap: '48px 64px' }}>
           <div className="card" style={{ flex: '1.6 1 520px', padding: 'clamp(22px, 4vw, 40px)' }}>
             {send.status === 'sent' ? (

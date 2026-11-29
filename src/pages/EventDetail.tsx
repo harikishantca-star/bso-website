@@ -8,6 +8,7 @@ import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
 import NotFound from './NotFound';
 import { Silk } from '../components/Silk';
+import { SectionArtwork } from '../components/artwork';
 
 function downloadIcs(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
@@ -39,6 +40,7 @@ export default function EventDetail() {
       <Seo path={`/events/${e.slug}`} title={e.title} description={`${e.title}: ${longDate(e)}${e.startTime ? `, ${timeRange(e)}` : ''} at ${e.venue}. For paid BSO members.`} jsonLd={jsonLd} />
       <section className="pagehead silk">
         <Silk />
+        <SectionArtwork scene="pagehead" reveal={false} />
         <div className="wrap" style={{ paddingBottom: 56 }}>
           <Breadcrumbs trail={[{ label: 'Events', to: '/events' }, { label: e.title }]} />
           <div className="split" style={{ alignItems: 'stretch', gap: '36px 56px' }}>
@@ -64,7 +66,8 @@ export default function EventDetail() {
         <div className="bandhani strip" aria-hidden="true" />
       </section>
 
-      <section aria-labelledby="facts-h" className="section">
+      <section aria-labelledby="facts-h" className="section cultural-section">
+        <SectionArtwork scene="facts" />
         <div className="wrap split" style={{ alignItems: 'flex-start' }}>
           <div className="stack" style={{ gap: 22 }}>
             <h2 id="facts-h">When and where</h2>

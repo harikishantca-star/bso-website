@@ -5,6 +5,7 @@ import { PageHead } from '../components/PageHead';
 import { PaymentNote } from '../components/PayLink';
 import { PricingCard } from '../components/PricingCard';
 import { Seo } from '../components/Seo';
+import { SectionArtwork } from '../components/artwork';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -18,7 +19,8 @@ export default function Sponsorship() {
       <Seo path="/get-involved/sponsorship" title="Sponsorship" description="Sponsor Brahmin Samaj of Ontario events: Title Platinum, Diamond, Gold and Silver tiers, paid online on Square." />
       <PageHead trail={[{ label: 'Get Involved', to: '/get-involved' }, { label: 'Sponsorship' }]} title="Sponsor the samaj’s year of gatherings"
         intro="Local businesses keep BSO events affordable for families. Choose a tier, pay on Square, and send us your logo." />
-      <section aria-labelledby="tiers-h" className="section">
+      <section aria-labelledby="tiers-h" className="section cultural-section">
+        <SectionArtwork scene="tiers" />
         <div className="wrap stack" style={{ gap: 32 }}>
           <h2 id="tiers-h">{pricing.sponsorships.length} ways to sponsor</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(270px, 100%), 1fr))', gap: 20 }}>
@@ -28,7 +30,8 @@ export default function Sponsorship() {
         </div>
       </section>
       {season.length > 0 && (
-        <section aria-labelledby="reach-h" className="section section--sand">
+        <section aria-labelledby="reach-h" className="section section--sand cultural-section">
+          <SectionArtwork scene="reach" />
           <div className="wrap split" style={{ alignItems: 'flex-start' }}>
             <div className="stack" style={{ gap: 16 }}>
               <h2 id="reach-h">Where your name is seen</h2>

@@ -3,6 +3,7 @@ import { useContent } from '../content/ContentContext';
 import { PageHead } from '../components/PageHead';
 import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
+import { PhotoHalo, SectionArtwork } from '../components/artwork';
 
 const VALUES = [
   ['Foster Our Culture', 'We help first-generation Canadians of Brahmin lineage understand, keep and experience their culture.'],
@@ -21,7 +22,8 @@ export default function About() {
       <PageHead trail={[{ label: 'About Us' }]} title={`${years} years of the samaj in Ontario`}
         intro={`The Brahmin Samaj of Ontario was founded in ${site.founded} in the Toronto area, so Brahmin families could live their culture and heritage in community rather than alone.`} />
 
-      <section aria-labelledby="hist-h" className="section">
+      <section aria-labelledby="hist-h" className="section cultural-section">
+        <SectionArtwork scene="history" />
         <div className="wrap split">
           <Photo alt="Archive photo of an early BSO gathering" label="Early BSO gathering, from the samaj archive" style={{ aspectRatio: '4 / 3', borderRadius: 22 }} />
           <div className="stack">
@@ -32,7 +34,8 @@ export default function About() {
         </div>
       </section>
 
-      <section aria-labelledby="val-h" style={{ paddingBottom: 96 }}>
+      <section aria-labelledby="val-h" className="cultural-section" style={{ paddingBottom: 96 }}>
+        <SectionArtwork scene="values" />
         <div className="wrap">
           <h2 id="val-h" style={{ marginBottom: 28 }}>What the samaj does</h2>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid var(--color-border)' }}>
@@ -48,7 +51,7 @@ export default function About() {
 
       <section id="president" aria-labelledby="pm-h" className="section section--sand">
         <div className="wrap split" style={{ alignItems: 'flex-start' }}>
-          <Photo src={p.photo} alt={`Portrait of ${p.name}, President`} label={p.name} style={{ flex: '0 1 340px', aspectRatio: '4 / 5', borderRadius: 22, minWidth: 240 }} />
+          <PhotoHalo style={{ flex: '0 1 340px', minWidth: 240 }}><Photo src={p.photo} alt={`Portrait of ${p.name}, President`} label={p.name} style={{ width: '100%', aspectRatio: '4 / 5', borderRadius: 22 }} /></PhotoHalo>
           <div className="stack" style={{ flexGrow: 1.4 }}>
             <h2 id="pm-h">The President’s message</h2>
             <p className="muted" style={{ fontSize: 17 }}><strong style={{ color: 'var(--color-text-primary)' }}>{p.name}</strong> · President, {p.term}</p>

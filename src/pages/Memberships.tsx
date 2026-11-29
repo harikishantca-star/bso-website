@@ -4,6 +4,7 @@ import { PageHead } from '../components/PageHead';
 import { PaymentNote } from '../components/PayLink';
 import { PricingCard } from '../components/PricingCard';
 import { Seo } from '../components/Seo';
+import { FloralBorder, SectionArtwork } from '../components/artwork';
 
 const STEPS = [
   <><strong>Pick a plan</strong> above and press its button.</>,
@@ -18,7 +19,8 @@ export default function Memberships() {
       <Seo path="/get-involved/memberships" title="Memberships" description={`Join the Brahmin Samaj of Ontario. ${pricing.memberships.map((t) => `${t.name} $${t.priceCad} a year`).join(', ')}. Pay online on Square.`} />
       <PageHead trail={[{ label: 'Get Involved', to: '/get-involved' }, { label: 'Memberships' }]} title="Membership for the year, for your whole family"
         intro="A paid membership lets you into every BSO event. Pick a plan, pay on Square, and you are set until next year." />
-      <section aria-labelledby="plans-h" className="section">
+      <section aria-labelledby="plans-h" className="section cultural-section">
+        <SectionArtwork scene="plans" />
         <div className="wrap stack" style={{ gap: 32 }}>
           <h2 id="plans-h">Choose a plan</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 24 }}>
@@ -27,7 +29,9 @@ export default function Memberships() {
           <PaymentNote />
         </div>
       </section>
-      <section aria-labelledby="how-h" className="section section--sand">
+      <section aria-labelledby="how-h" className="section section--sand cultural-section">
+        <SectionArtwork scene="steps" />
+        <FloralBorder opacity={0.24} accentOpacity={0.7} style={{ position: 'absolute', top: 0, left: 0 }} />
         <div className="wrap split" style={{ alignItems: 'flex-start' }}>
           <h2 id="how-h">Joining takes about two minutes</h2>
           <ol style={{ margin: 0, padding: 0, listStyle: 'none', flexGrow: 1.5 }}>

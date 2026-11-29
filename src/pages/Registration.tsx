@@ -9,6 +9,7 @@ import { Consent, Honeypot, RadioGroup, SelectField, Sent, SubmitRow, TextField,
 import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
 import { Silk } from '../components/Silk';
+import { SectionArtwork } from '../components/artwork';
 
 export default function Registration() {
   const { events, pricing } = useContent();
@@ -29,7 +30,8 @@ export default function Registration() {
       <Seo path="/events/registration" title="Event registration" description="Register your family for a Brahmin Samaj of Ontario event." />
       <PageHead trail={[{ label: 'Events', to: '/events' }, { label: 'Event registration' }]} title="Register your family for an event"
         intro="Tell us who is coming so the committee can plan food and space. Registration is for paid members." />
-      <section style={{ padding: '72px 0 112px' }}>
+      <section className="cultural-section" style={{ padding: '72px 0 112px' }}>
+        <SectionArtwork scene="register" />
         <div className="wrap split" style={{ alignItems: 'flex-start', gap: '48px 64px' }}>
           <div className="card" style={{ flex: '1.6 1 520px', padding: 'clamp(22px, 4vw, 40px)' }}>
             {send.status === 'sent' ? (
