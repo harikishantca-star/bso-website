@@ -31,7 +31,7 @@ export const schemas: Record<ContentKey, z.ZodTypeAny> = {
     term: z.string().regex(/^\d{4}-\d{4}$/, 'Use a term like 2026-2027'), order: z.number().int(),
   })),
   sponsors: z.array(z.object({ id, name: z.string().min(1, 'Required'), tier: z.enum(['title-platinum', 'diamond', 'gold', 'silver']), logo: opt(z.string()), websiteUrl: opt(url), term: z.string().min(1, 'Required') })),
-  galleries: z.array(z.object({ id, slug, title: z.string().min(1, 'Required'), year: z.number().int().min(1971).max(2100), cover: opt(z.string()), photos: z.array(z.string()), photoCount: opt(z.number().int()), videoUrl: opt(url) }))
+  galleries: z.array(z.object({ id, slug, title: z.string().min(1, 'Required'), year: z.number().int().min(1971).max(2100), cover: opt(z.string()), photos: z.array(z.string()), photoCount: opt(z.number().int()), videoUrl: opt(url), downloadUrl: opt(url) }))
     .superRefine((list, ctx) => {
       const seen = new Set<string>();
       list.forEach((g, i) => { if (seen.has(g.slug)) ctx.addIssue({ code: 'custom', path: [i, 'slug'], message: 'Another album already uses this web address' }); seen.add(g.slug); });
@@ -42,7 +42,7 @@ export const schemas: Record<ContentKey, z.ZodTypeAny> = {
     debitOnlyNote: z.boolean(), benefitsPendingNote: z.string(),
   }),
   site: z.object({
-    name: z.string().min(1), logo: opt(z.string()), tagline: z.string().min(1), founded: z.number().int(), email: z.string().email(), phone: opt(z.string()), mailingAddress: z.string().min(1),
+    name: z.string().min(1), logo: opt(z.string()), historyPhoto: opt(z.string()), tagline: z.string().min(1), founded: z.number().int(), email: z.string().email(), phone: opt(z.string()), mailingAddress: z.string().min(1),
     social: z.object({ facebook: url, instagram: url }),
     heroSlides: z.array(z.object({ year: z.number().int(), title: z.string().min(1), image: opt(z.string()) })).min(1),
     president: z.object({ name: z.string().min(1), term: z.string().min(1), photo: opt(z.string()), opening: z.string().min(1), summary: z.string().min(1), message: opt(z.string()) }),

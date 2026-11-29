@@ -25,7 +25,7 @@ export default function About() {
       <section aria-labelledby="hist-h" className="section cultural-section">
         <SectionArtwork scene="history" />
         <div className="wrap split">
-          <Photo alt="Archive photo of an early BSO gathering" label="Early BSO gathering, from the samaj archive" style={{ aspectRatio: '4 / 3', borderRadius: 22 }} />
+          <Photo src={site.historyPhoto} alt="Archive photo of an early BSO gathering" label="Early BSO gathering, from the samaj archive" style={{ aspectRatio: '4 / 3', borderRadius: 22 }} />
           <div className="stack">
             <h2 id="hist-h">Our history</h2>
             <p className="lede">In {site.founded}, Brahmin families in the Toronto area founded the samaj so they could express their culture together instead of in isolation. It has served as a resource for first-generation Canadians of Brahmin lineage ever since.</p>
