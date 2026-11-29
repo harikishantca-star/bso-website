@@ -403,3 +403,96 @@ export function PaisleyPattern(p: ArtProps) {
     </>
   ));
 }
+
+/* ---------------------------------------------------------------- Temple and festival objects */
+
+/** Temple bells: three brass bells hanging on beaded chains of different lengths. */
+export function TempleBells(p: ArtProps) {
+  const bell = (x: number, y: number, s: number) => {
+    const at = (dx: number, dy: number) => `${x + dx * s} ${y + dy * s}`;
+    return {
+      body: `M${at(-5, 0)}C${at(-11, 3)} ${at(-11, 22)} ${at(-18, 32)}H${x + 18 * s}C${at(11, 22)} ${at(11, 3)} ${at(5, 0)}Z`,
+      lip: `M${at(-20, 32)}H${x + 20 * s}M${at(-17, 36)}H${x + 17 * s}M${at(-4, -1)}Q${at(0, -7)} ${at(4, -1)}`,
+      band: `M${at(-9, 14)}Q${at(0, 17)} ${at(9, 14)}M${at(-12, 22)}Q${at(0, 26)} ${at(12, 22)}`,
+      clapper: [x, y + 40 * s] as Pt,
+    };
+  };
+  const bells = [bell(24, 96, 0.9), bell(64, 150, 1.1), bell(104, 76, 0.8)];
+  const chains: [number, number][] = [[24, 89], [64, 142], [104, 70]];
+  return svg(p, '0 0 128 200', 'bells', (
+    <>
+      <path className="l l2" d="M0 4H128M2 9H126" />
+      <path className="l" d={chains.map(([x, y]) => `M${x} 9V${y}`).join('')} />
+      <path className="gf" d={dotsAt(chains.flatMap(([x, y]) => Array.from({ length: Math.floor((y - 14) / 9) }, (_, i) => [x, 16 + i * 9] as Pt)), 1.5)} />
+      {bells.map((b, i) => (
+        <g key={i}>
+          <path className="lf" d={b.body} />
+          <path className="l l2" d={b.body} />
+          <path className="l" d={b.lip} />
+          <path className="g" d={b.band} />
+          <path className="gf" d={dotsAt([b.clapper], 2.6)} />
+        </g>
+      ))}
+    </>
+  ));
+}
+
+/** A shankha: the conch blown at the start of a puja, its spiral turning to the right. */
+export function Shankha(p: ArtProps) {
+  return svg(p, '-52 -32 104 64', 'shankha', (
+    <>
+      <path className="lf" d="M-44 2C-40-20-8-28 18-18C34-12 44-4 50 4C38 4 30 12 14 20C-6 28-40 22-44 2Z" />
+      <path className="l l2" d="M-44 2C-40-20-8-28 18-18C34-12 44-4 50 4C38 4 30 12 14 20C-6 28-40 22-44 2Z" />
+      <path className="l" d="M-38 0C-32-14-12-16-6-6C-2 2-10 10-20 6C-26 3-24-4-18-4" />
+      <path className="l" d="M-6-22C0-12 2 2-2 22M10-20C14-8 16 6 12 20M24-14C28-6 30 2 28 12" />
+      <path className="g" d="M-44 2C-48 6-50 10-50 14M50 4L52 0" />
+      <path className="gf" d={dotsAt([[-20, 6], [-6, -6], [32, 2]], 1.4)} />
+    </>
+  ));
+}
+
+/** A peepal leaf: heart-shaped, with the long drawn-out tip and a fan of veins. */
+export function PeepalLeaf(p: ArtProps) {
+  const veins = [-1, 1].flatMap((d) => [8, 0, -8, -16].map((y, i) => `M0 ${y}Q${d * 12} ${y - 4 - i} ${d * (22 - i * 3)} ${y - 10 - i * 2}`)).join('');
+  return svg(p, '-30 -50 60 100', 'peepal', (
+    <>
+      <path className="lf" d="M0 30C-30 16-34-20-8-28C-3-30-1-36 0-48C1-36 3-30 8-28C34-20 30 16 0 30Z" />
+      <path className="l l2" d="M0 30C-30 16-34-20-8-28C-3-30-1-36 0-48C1-36 3-30 8-28C34-20 30 16 0 30Z" />
+      <path className="l" d={`M0 46V-40${veins}`} />
+      <path className="gf" d={dotsAt([[0, 46]], 1.8)} />
+    </>
+  ));
+}
+
+/** Dandiya: a pair of garba sticks crossed in mid-beat, with tassels and gold bands. */
+export function Dandiya(p: ArtProps) {
+  const stick = (deg: number) => path([['M', [-2.5, -42]], ['L', [-2.5, 42]], ['L', [2.5, 42]], ['L', [2.5, -42]], ['Z']], deg);
+  const bands = (deg: number) => [-30, -12, 12, 30].map((y) => path([['M', [-4, y]], ['L', [4, y]]], deg)).join('');
+  const tassel = (deg: number) => path([['M', [0, 42]], ['L', [-4, 54]], ['M', [0, 42]], ['L', [0, 56]], ['M', [0, 42]], ['L', [4, 54]]], deg);
+  return svg(p, '-50 -50 100 100', 'dandiya', (
+    <>
+      <path className="lf" d={stick(-40) + stick(40)} />
+      <path className="l l2" d={stick(-40) + stick(40)} />
+      <path className="g" d={bands(-40) + bands(40) + tassel(-40) + tassel(40)} />
+      <path className="gf" d={dotsAt([polar(-46, -40), polar(-46, 40), [0, 0]], 2)} />
+    </>
+  ));
+}
+
+/** Community: eight figures holding hands in a ring round a rangoli flower, as in a garba circle. */
+export function CommunityCircle(p: ArtProps) {
+  const heads = Array.from({ length: 8 }, (_, i) => polar(36, i * 45));
+  const robes = ring(8, [['M', [-7, -20]], ['Q', [0, -24], [7, -20]], ['L', [3.5, -31]], ['L', [-3.5, -31]], ['Z']]);
+  const hands = Array.from({ length: 8 }, (_, i) => polar(26, i * 45 + 22.5));
+  return svg(p, '-46 -46 92 92', 'community', (
+    <>
+      <path className="lf" d={robes} />
+      <path className="l l2" d={robes} />
+      <path className="l" d={dotsAt(heads, 4.2)} />
+      <circle className="g" r="26" />
+      <path className="gf" d={dotsAt(hands, 1.8)} />
+      <path className="g" d={ring(8, leaf(4, 13, 3.5), 22.5)} />
+      <path className="gf" d={dotsAt([[0, 0]], 2.4)} />
+    </>
+  ));
+}
