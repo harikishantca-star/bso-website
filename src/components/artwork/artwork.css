@@ -1,0 +1,198 @@
+/* Cultural artwork: the layer system behind section content.
+   Layer 1 the section's own white ground · 2 geometric patterns · 3 mandalas · 4 architecture and
+   skyline · 5 small gold ornaments · 6 the content, which always paints above (the layer is z-index -1
+   inside an isolated section). Colours come from the theme tokens; strengths from each motif's props. */
+
+.cultural-section { position: relative; isolation: isolate; }
+
+.cultural-background {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  transition: opacity 1.4s var(--ease);
+}
+/* Fade in once on first view. Before scripts run (prerendered HTML) the art waits rather than flashes. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cultural-background[data-reveal]:not([data-in]) { opacity: 0; }
+}
+.cultural-background > .art { position: absolute; }
+
+/* Motif inks. Hairlines keep one weight at every size. */
+.art { display: block; height: auto; overflow: visible; pointer-events: none; flex: none; }
+.art .l, .art .g { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.art .l { stroke: var(--art-c, var(--color-primary)); stroke-opacity: var(--art-o, 0.14); }
+.art .l2 { stroke-width: 1.5; }
+.art .lf { fill: var(--art-c, var(--color-primary)); fill-opacity: calc(var(--art-o, 0.14) * 0.45); stroke: none; }
+.art .g { stroke: var(--art-a, var(--color-accent)); stroke-opacity: var(--art-ao, 0.6); }
+.art .gf { fill: var(--art-a, var(--color-accent)); fill-opacity: var(--art-ao, 0.6); stroke: none; }
+.art-wave, .art-border, .art-toran { width: 100%; }
+.art-border { height: 28px; }
+.art-toran { height: 64px; }
+
+/* Corners face into the box they decorate. */
+.art-corner--tr { transform: scaleX(-1); }
+.art-corner--bl { transform: scaleY(-1); }
+.art-corner--br { transform: scale(-1); }
+
+/* A mandala glowing out from behind a portrait. */
+.art-halo { position: relative; isolation: isolate; }
+.art-halo > .art { position: absolute; z-index: -1; width: 132%; left: -16%; top: 50%; translate: 0 -50%; }
+@media (max-width: 720px) { .art-halo > .art { width: 112%; left: -6%; } }
+
+/* Motion: slow, sparse, transform and opacity only. */
+.art-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .art--spin { animation: art-spin 120s linear infinite; }
+  .art--float { animation: art-float 11s ease-in-out infinite alternate; }
+  .art--grow { animation: art-grow 1.6s var(--ease) 0.3s both; }
+  .art--reveal { animation: art-reveal 1.4s var(--ease) 0.45s both; }
+  .art--flicker .art-flame { animation: art-flicker 3.2s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  .art--spin, .art--float, .art--flicker .art-flame { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art--spin, .art--float, .art--grow, .art--reveal, .art--flicker .art-flame { animation: none !important; }
+}
+@keyframes art-spin { to { transform: rotate(1turn); } }
+@keyframes art-float { from { transform: translateY(-6px) rotate(-2deg); } to { transform: translateY(8px) rotate(3deg); } }
+@keyframes art-grow { from { opacity: 0; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes art-reveal { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0); } }
+@keyframes art-flicker { 0% { transform: scale(1, 1); } 40% { transform: scale(0.94, 1.06) rotate(-2deg); } 100% { transform: scale(1.03, 0.96) rotate(2deg); } }
+
+/* Small gold bandhani knots, scattered (layer 5). */
+.cultural-background > .art-bandhani { width: 14px; }
+
+/* ------------------------------------------------------------------ Scenes */
+
+/* Home hero: a temple mandala on the left, a floral mandala and the Toronto skyline on the right,
+   a jali at the edges, a lotus and gold knots between, all fading out above the carousel. */
+.scene-hero { mask-image: linear-gradient(#000 74%, transparent); }
+.scene-hero .a-jali { inset: 0; width: 100%; height: 100%;
+  mask-image: linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); }
+.scene-hero .a-left { width: clamp(300px, 33vw, 580px); left: calc(clamp(300px, 33vw, 580px) * -0.42); top: -14%; }
+.scene-hero .a-right { width: clamp(220px, 22vw, 400px); right: calc(clamp(220px, 22vw, 400px) * -0.4); top: -16%; }
+.scene-hero .a-skyline { width: clamp(260px, 27vw, 480px); right: clamp(8px, 2vw, 40px); bottom: 14%;
+  mask-image: linear-gradient(90deg, transparent, #000 28%); }
+.scene-hero .a-lotusL { width: clamp(90px, 8vw, 130px); left: clamp(40px, 9vw, 160px); bottom: 16%; }
+.scene-hero .a-k1 { left: 21%; top: 18%; }
+.scene-hero .a-k2 { right: 22%; top: 12%; }
+.scene-hero .a-k3 { left: 27%; top: 54%; width: 10px; }
+.scene-hero .a-k4 { right: 25%; top: 46%; width: 10px; }
+.scene-hero .a-k5 { left: 31%; top: 9%; width: 9px; }
+@media (max-width: 1100px) { .scene-hero .a-skyline, .scene-hero .a-lotusL { display: none; } }
+@media (max-width: 899px) {
+  .scene-hero .a-jali, .scene-hero .a-k3, .scene-hero .a-k4, .scene-hero .a-k5 { display: none; }
+  .scene-hero .a-left { width: 240px; left: -130px; top: -70px; --art-o: 0.15; }
+  .scene-hero .a-right { width: 200px; right: -110px; top: -60px; --art-o: 0.14; }
+  .scene-hero .a-k1 { left: 8%; top: 46%; } .scene-hero .a-k2 { right: 8%; top: 40%; }
+}
+
+/* Home mission: a floral mandala behind the year, a jali behind the right of the text. */
+.scene-mission .a-jali { top: 0; right: 0; width: min(46%, 560px); height: 100%;
+  mask-image: radial-gradient(ellipse 100% 80% at 100% 40%, #000 20%, transparent 70%); }
+.scene-mission .a-behind { width: clamp(320px, 30vw, 460px); left: calc(50% - min(640px, 50vw) + clamp(0px, 3vw, 60px)); top: 50%; translate: 0 -50%; }
+@media (max-width: 899px) { .scene-mission .a-jali { display: none; } .scene-mission .a-behind { width: 260px; left: -40px; top: 120px; translate: none; } }
+
+/* Home president: a paisley field to the right, a lit diya at the foot. */
+.scene-president .a-paisley { top: 0; right: 0; width: min(40%, 520px); height: 60%;
+  mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, #000 15%, transparent 70%); }
+.scene-president .a-diya { width: clamp(64px, 6vw, 96px); right: clamp(16px, 5vw, 96px); bottom: 32px; }
+@media (max-width: 720px) { .scene-president .a-paisley { display: none; } .scene-president .a-diya { width: 56px; bottom: 16px; } }
+
+/* Events (home and the events page): rangoli at opposite corners, the upper one gently afloat. */
+.scene-events .a-tr { width: clamp(220px, 22vw, 340px); right: calc(clamp(220px, 22vw, 340px) * -0.48); top: calc(clamp(220px, 22vw, 340px) * -0.42); }
+.scene-events .a-bl { width: clamp(160px, 16vw, 260px); left: calc(clamp(160px, 16vw, 260px) * -0.4); bottom: -70px; }
+.scene-events .a-k1 { left: 34%; top: 40px; } .scene-events .a-k2 { left: 56%; top: 64px; width: 10px; } .scene-events .a-k3 { right: 6%; bottom: 40px; }
+.scene-upcoming .a-tr { width: clamp(200px, 22vw, 320px); right: calc(clamp(200px, 22vw, 320px) * -0.5); top: 120px; }
+.scene-upcoming .a-bl { width: clamp(180px, 18vw, 300px); left: calc(clamp(180px, 18vw, 300px) * -0.45); bottom: -40px; }
+.scene-upcoming .a-diya { width: clamp(60px, 5vw, 84px); right: clamp(16px, 6vw, 120px); bottom: 0; }
+@media (max-width: 720px) {
+  .scene-events .a-bl, .scene-upcoming .a-bl, .scene-events .a-k2 { display: none; }
+  .scene-events .a-tr, .scene-upcoming .a-tr { width: 170px; right: -70px; top: -50px; --art-o: 0.14; }
+}
+
+/* Sponsors and Get involved: a toran hung along the top, as over a doorway on a festival day. */
+.scene-sponsors .a-toran, .scene-ways .a-toran { top: 0; left: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.scene-ways .a-diyaL, .scene-ways .a-diyaR { width: clamp(60px, 5.4vw, 90px); bottom: 28px; }
+.scene-ways .a-diyaL { left: clamp(12px, 4vw, 72px); }
+.scene-ways .a-diyaR { right: clamp(12px, 4vw, 72px); }
+@media (max-width: 720px) { .scene-ways .a-diyaL { display: none; } .scene-ways .a-diyaR { width: 52px; bottom: 10px; } }
+
+/* About: temple arches in the margins of the history, a paisley field and lotus behind the values. */
+.scene-history .a-arch1 { width: clamp(130px, 13vw, 200px); right: calc(clamp(130px, 13vw, 200px) * -0.38); bottom: 0; }
+.scene-history .a-arch2 { width: clamp(100px, 10vw, 160px); left: calc(clamp(100px, 10vw, 160px) * -0.4); bottom: 0; }
+@media (max-width: 899px) { .scene-history .a-arch2 { display: none; } .scene-history .a-arch1 { width: 120px; right: -36px; --art-o: 0.16; } }
+.scene-values .a-paisley { top: 0; right: 0; width: min(50%, 640px); height: 70%;
+  mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, #000 15%, transparent 70%); }
+.scene-values .a-lotus { width: clamp(120px, 11vw, 180px); left: clamp(8px, 3vw, 56px); bottom: 24px; }
+@media (max-width: 720px) { .scene-values { display: none; } }
+
+/* Committee: ornamental corners framing the roll, a faint mandala at its heart. */
+.scene-committee .art-corner { width: clamp(64px, 8vw, 128px); }
+.scene-committee .a-tl { top: 28px; left: 12px; }
+.scene-committee .a-tr { top: 28px; right: 12px; }
+.scene-committee .a-bl { bottom: 12px; left: 12px; }
+.scene-committee .a-br { bottom: 12px; right: 12px; }
+.scene-committee .a-mid { width: clamp(400px, 46vw, 760px); left: 50%; top: 50%; translate: -50% -50%; }
+@media (max-width: 720px) { .scene-committee .a-tr, .scene-committee .a-bl, .scene-committee .a-mid { display: none; } .scene-committee .art-corner { width: 56px; } }
+
+/* Event page facts: a rangoli at the edge, a diya by the details. */
+.scene-facts .a-tr { width: clamp(200px, 20vw, 320px); right: calc(clamp(200px, 20vw, 320px) * -0.45); top: 24px; }
+.scene-facts .a-diya { width: clamp(60px, 5vw, 84px); left: clamp(12px, 3vw, 56px); bottom: 24px; }
+@media (max-width: 720px) { .scene-facts .a-tr { width: 160px; right: -70px; } }
+
+/* Membership: a single lotus beside the plans' heading; a lotus and a kalash with the joining steps. */
+.scene-plans .a-lotus { width: clamp(140px, 14vw, 220px); right: clamp(0px, 4vw, 80px); top: 8px; }
+.scene-plans .a-k1 { right: clamp(170px, 20vw, 330px); top: 48px; } .scene-plans .a-k2 { left: 46%; top: 36px; width: 10px; }
+.scene-steps .a-lotus { width: clamp(150px, 15vw, 240px); left: clamp(0px, 4vw, 80px); bottom: 24px; }
+.scene-steps .a-kalash { width: clamp(90px, 8vw, 130px); left: clamp(180px, 20vw, 340px); bottom: 32px; }
+@media (max-width: 720px) {
+  .scene-plans .a-lotus { width: 120px; right: -20px; top: 20px; }
+  .scene-plans .a-k1, .scene-plans .a-k2, .scene-steps { display: none; }
+}
+
+/* Sponsorship: framed tiers, a kalash by the season's reach. */
+.scene-tiers .art-corner { width: clamp(64px, 7vw, 112px); }
+.scene-tiers .a-tl { top: 20px; left: 12px; }
+.scene-tiers .a-tr { top: 20px; right: 12px; }
+.scene-tiers .a-tr2 { width: clamp(260px, 26vw, 420px); right: calc(clamp(260px, 26vw, 420px) * -0.5); bottom: -12%; }
+.scene-reach .a-kalash { width: clamp(90px, 9vw, 140px); left: clamp(16px, 8vw, 160px); bottom: 24px; }
+@media (max-width: 899px) { .scene-tiers .a-tr2, .scene-reach { display: none; } .scene-tiers .art-corner { width: 52px; } }
+
+/* Donations: a kalash at the margin, a floral mandala above the gift card. */
+.scene-give .a-kalash { width: clamp(90px, 9vw, 140px); right: calc(clamp(90px, 9vw, 140px) * -0.2); bottom: 24px; }
+.scene-give .a-tr { width: clamp(200px, 20vw, 320px); right: calc(clamp(200px, 20vw, 320px) * -0.5); top: -60px; }
+@media (max-width: 720px) { .scene-give .a-tr { display: none; } .scene-give .a-kalash { width: 70px; right: -10px; bottom: 8px; } }
+
+/* Volunteer and registration. */
+.scene-volunteer .a-bl { width: clamp(180px, 18vw, 300px); left: calc(clamp(180px, 18vw, 300px) * -0.45); bottom: -30px; }
+.scene-volunteer .a-arch { width: clamp(110px, 10vw, 160px); right: calc(clamp(110px, 10vw, 160px) * -0.35); bottom: 0; }
+.scene-register .a-tr { width: clamp(200px, 20vw, 320px); right: calc(clamp(200px, 20vw, 320px) * -0.5); top: -50px; }
+.scene-register .a-diya { width: clamp(60px, 5vw, 84px); left: clamp(12px, 3vw, 56px); bottom: 32px; }
+@media (max-width: 720px) { .scene-volunteer .a-bl, .scene-register .a-tr { display: none; } .scene-volunteer .a-arch { width: 90px; } }
+
+/* Media and legal pages: words or photographs lead, so only two small corners. */
+.scene-media .art-corner, .scene-legal .art-corner { width: clamp(56px, 6vw, 96px); }
+.scene-media .a-tl, .scene-legal .a-tl { top: 40px; left: 12px; }
+.scene-media .a-br, .scene-legal .a-br { bottom: 12px; right: 12px; }
+@media (max-width: 720px) { .scene-media .art-corner, .scene-legal .art-corner { width: 48px; } }
+
+/* Contact: the city the samaj calls home, along the foot of the section. */
+.scene-contact .a-tr { width: clamp(200px, 20vw, 320px); right: calc(clamp(200px, 20vw, 320px) * -0.45); top: -70px; }
+.scene-contact .a-skyline { width: clamp(300px, 42vw, 720px); right: 0; bottom: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 25%); }
+@media (max-width: 899px) { .scene-contact .a-tr { display: none; } .scene-contact .a-skyline { width: 100%; --art-o: 0.16; } }
+
+/* Not found: a slowly turning mandala behind the 404. */
+.scene-notfound .a-behind { width: clamp(300px, 34vw, 520px); left: calc(50% - min(640px, 50vw) - clamp(20px, 3vw, 60px)); top: 50%; translate: 0 -50%; }
+.scene-notfound .a-k1 { right: 12%; top: 22%; } .scene-notfound .a-k2 { right: 30%; bottom: 18%; width: 10px; } .scene-notfound .a-k3 { left: 44%; top: 14%; width: 10px; }
+@media (max-width: 720px) { .scene-notfound .a-behind { width: 300px; left: -80px; top: 40px; translate: none; } }
+
+/* Footer and page heads, on maroon silk: gold mandalas, faint; a gold lotus beside the heading. */
+.scene-footer .a-right { width: clamp(320px, 34vw, 560px); right: calc(clamp(320px, 34vw, 560px) * -0.32); top: 12%; }
+.scene-footer .a-left { width: clamp(220px, 20vw, 340px); left: calc(clamp(220px, 20vw, 340px) * -0.5); bottom: -18%; }
+@media (max-width: 720px) { .scene-footer .a-left { display: none; } .scene-footer .a-right { width: 280px; right: -120px; top: auto; bottom: 40px; } }
+.scene-pagehead .a-right { width: clamp(280px, 30vw, 500px); right: calc(clamp(280px, 30vw, 500px) * -0.28); top: 50%; translate: 0 -50%; }
+.scene-pagehead .a-lotus { width: clamp(110px, 10vw, 160px); right: clamp(300px, 33vw, 560px); bottom: 48px; }
+@media (max-width: 1100px) { .scene-pagehead .a-lotus { display: none; } }
+@media (max-width: 720px) { .scene-pagehead .a-right { width: 220px; right: -100px; top: 30px; translate: none; } }

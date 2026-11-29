@@ -5,6 +5,7 @@ import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
 import { Silk } from '../components/Silk';
 import { SponsorGrid } from '../components/SponsorGrid';
+import { SectionArtwork } from '../components/artwork';
 
 const GROUPS: { tiers: SponsorTier[]; name: string; covers: string; empty: string; min: number; tall?: boolean }[] = [
   { tiers: ['title-platinum', 'diamond'], name: 'Title Platinum and Diamond', covers: 'Full year', empty: 'Title Platinum and Diamond sponsors will be listed here.', min: 260, tall: true },
@@ -20,6 +21,8 @@ export default function Sponsors() {
       <Seo path="/about-us/our-sponsors" title="Our Sponsors" description="The local businesses and families who sponsor Brahmin Samaj of Ontario events." />
       <PageHead trail={[{ label: 'About Us', to: '/about-us' }, { label: 'Our Sponsors' }]} title={`The businesses and families behind our ${term} season`}
         intro="Every garba hall, havan and picnic site is paid for in part by these sponsors. Please thank them with your business." />
+      <div className="cultural-section" style={{ paddingTop: 24 }}>
+      <SectionArtwork scene="sponsors" />
       {GROUPS.map((g) => {
         const list = sponsors.filter((s) => g.tiers.includes(s.tier));
         return (
@@ -39,6 +42,7 @@ export default function Sponsors() {
           </section>
         );
       })}
+      </div>
       <section style={{ padding: '96px 0 112px' }}>
         <div className="wrap">
           <div className="bandhani silk" style={{ borderRadius: 28, padding: 'clamp(14px, 2.4vw, 28px)' }}>

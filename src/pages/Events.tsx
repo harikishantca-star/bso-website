@@ -6,6 +6,7 @@ import { EventRow } from '../components/EventCard';
 import { Icon } from '../components/Icon';
 import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
+import { SectionArtwork } from '../components/artwork';
 
 export function MembersOnlyNotice() {
   const { pricing } = useContent();
@@ -26,7 +27,8 @@ export default function Events() {
     <>
       <Seo path="/events" title="Events" description="Upcoming Brahmin Samaj of Ontario events: pooja, havan, Navratri garba, picnics, Diwali and the AGM. Past events are listed below." />
       <PageHead trail={[{ label: 'Events' }]} title="Events for member families" intro="Upcoming gatherings come first, soonest on top. Every event needs a paid membership for the year." />
-      <section aria-labelledby="up-h" style={{ padding: '64px 0 48px' }}>
+      <section aria-labelledby="up-h" className="cultural-section" style={{ padding: '64px 0 48px' }}>
+        <SectionArtwork scene="upcoming" />
         <div className="wrap stack" style={{ gap: 24 }}>
           <MembersOnlyNotice />
           <h2 id="up-h" style={{ marginTop: 32 }}>Upcoming</h2>

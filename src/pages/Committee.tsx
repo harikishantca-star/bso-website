@@ -5,6 +5,7 @@ import type { CommitteeGroup } from '../content/types';
 import { MemberCard } from '../components/MemberCard';
 import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
+import { HeritageDivider, SectionArtwork } from '../components/artwork';
 
 const GROUPS: { id: CommitteeGroup; name: string; min: number }[] = [
   { id: 'executive', name: 'Executive', min: 240 },
@@ -37,6 +38,8 @@ export default function Committee() {
         )}
       </PageHead>
 
+      <div className="cultural-section">
+      <SectionArtwork scene="committee" />
       {GROUPS.map((g) => {
         const list = members.filter((m) => m.group === g.id);
         if (!list.length) return null;
@@ -54,10 +57,12 @@ export default function Committee() {
           </section>
         );
       })}
+      <div style={{ height: 80 }} />
+      </div>
 
-      <section style={{ padding: '80px 0 112px' }}>
+      <section style={{ padding: '0 0 112px' }}>
         <div className="wrap">
-          <div className="dots-rule" aria-hidden="true" style={{ marginBottom: 48 }} />
+          <HeritageDivider variant="diamond" opacity={0.5} accentOpacity={0.85} style={{ maxWidth: 520, margin: '0 auto 48px' }} />
           <div className="section-head" style={{ alignItems: 'center', margin: 0 }}>
             <h2 style={{ fontSize: 'clamp(28px, 3vw, 36px)', maxWidth: '22ch' }}>Want to help the committee run an event?</h2>
             <Link className="btn btn-primary" to="/get-involved/volunteer">Volunteer with BSO</Link>

@@ -4,6 +4,7 @@ import { FacebookMark, InstagramMark } from './Icon';
 import { Logo } from './Logo';
 import { Silk } from './Silk';
 import s from './Footer.module.css';
+import { SectionArtwork } from './artwork';
 
 export function Footer() {
   const { site } = useContent();
@@ -11,7 +12,9 @@ export function Footer() {
   return (
     <footer className={`${s.footer} silk`}>
       <Silk />
+      <SectionArtwork scene="footer" />
       <div className={s.strip} aria-hidden="true" />
+      <div className={s.rule} aria-hidden="true" />
       <div className={s.top}>
         <div className={s.brand}>
           <div className={s.mark}><Logo tone="dark" className={s.disc} /><span>Brahmin Samaj<br />of Ontario</span></div>

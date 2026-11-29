@@ -5,6 +5,7 @@ import { PayLink } from '../components/PayLink';
 import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
 import s from './Donations.module.css';
+import { SectionArtwork } from '../components/artwork';
 
 export default function Donations() {
   const { pricing } = useContent();
@@ -17,7 +18,8 @@ export default function Donations() {
       <Seo path="/get-involved/donations" title="Donations" description="Donate to the Brahmin Samaj of Ontario. Every gift, big or small, helps member families gather through the year." />
       <PageHead trail={[{ label: 'Get Involved', to: '/get-involved' }, { label: 'Donations' }]} title="Give to the samaj"
         intro="We welcome all donations and support to Brahmin Samaj of Ontario, no matter how big or small the amount." />
-      <section aria-labelledby="give-h" className="section">
+      <section aria-labelledby="give-h" className="section cultural-section">
+        <SectionArtwork scene="give" />
         <div className="wrap split" style={{ alignItems: 'flex-start' }}>
           <div className="stack">
             <h2 id="give-h">Your gift keeps the year going</h2>

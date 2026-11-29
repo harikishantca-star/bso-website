@@ -6,6 +6,7 @@ import { CheckGroup, Consent, Honeypot, PrivacyLink, RadioGroup, Sent, SubmitRow
 import { PageHead } from '../components/PageHead';
 import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
+import { SectionArtwork } from '../components/artwork';
 
 export default function Volunteer() {
   const methods = useForm<VolunteerForm>({ resolver: zodResolver(volunteerSchema), defaultValues: { interests: [] } });
@@ -16,7 +17,8 @@ export default function Volunteer() {
       <Seo path="/get-involved/volunteer" title="Volunteer" description="Volunteer at Brahmin Samaj of Ontario events: picnics, Navratri garba, havan, Diwali dinner and the AGM." />
       <PageHead trail={[{ label: 'Get Involved', to: '/get-involved' }, { label: 'Volunteer' }]} title="Volunteer at a BSO event"
         intro="Set up the garba hall, run the picnic games, help at the havan. Tell us a little about you and which events you would like to help with." />
-      <section style={{ padding: '72px 0 112px' }}>
+      <section className="cultural-section" style={{ padding: '72px 0 112px' }}>
+        <SectionArtwork scene="volunteer" />
         <div className="wrap split" style={{ alignItems: 'flex-start', gap: '48px 64px' }}>
           <div className="card" style={{ flex: '1.8 1 560px', padding: 'clamp(22px, 4vw, 40px)' }}>
             {send.status === 'sent' ? (

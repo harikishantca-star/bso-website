@@ -11,6 +11,7 @@ import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
 import { Silk } from '../components/Silk';
 import { SponsorGrid } from '../components/SponsorGrid';
+import { HeritageDivider, HeritageWave, LotusOrnament, PhotoHalo, SectionArtwork } from '../components/artwork';
 import { track } from '../lib/analytics';
 import s from './Home.module.css';
 
@@ -49,7 +50,10 @@ export default function Home() {
       <Seo path="/" title="Home" description="Brahmin Samaj of Ontario: a home for Brahmin families across the Greater Toronto Area since 1971. Events, membership, sponsorship and volunteering." />
 
       <section aria-labelledby="hero-h" className={s.hero}>
+        <div className={`cultural-section ${s.introBand}`}>
+        <SectionArtwork scene="hero" reveal={false} />
         <div className={s.intro}>
+          <LotusOrnament className={s.lotus} motion="grow" opacity={0.85} accentOpacity={1} />
           <div className={s.crest}>
             <span className={s.flourish} aria-hidden="true" />
             <HeritageSeal year={site.founded} />
@@ -70,10 +74,13 @@ export default function Home() {
             {family && <p className={s.price}>{family.name} membership · <strong>{cad(family.priceCad)}/year</strong></p>}
           </div>
         </div>
+        </div>
         <CommitteeCarousel />
+        <HeritageWave className={s.wave} opacity={0.32} accentOpacity={0.7} />
       </section>
 
-      <section aria-labelledby="mission-h" className={s.mission}>
+      <section aria-labelledby="mission-h" className={`cultural-section ${s.mission}`}>
+        <SectionArtwork scene="mission" />
         <div className="wrap split">
           <p aria-hidden="true" className={s.year}>{site.founded}</p>
           <div className="stack" style={{ gap: 22 }}>
@@ -87,11 +94,12 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="wrap"><div className="dots-rule" aria-hidden="true" /></div>
+      <div className="wrap"><HeritageDivider className={s.divider} variant="lotus" opacity={0.55} accentOpacity={0.85} /></div>
 
-      <section aria-labelledby="pres-h" className="section">
+      <section aria-labelledby="pres-h" className="section cultural-section">
+        <SectionArtwork scene="president" />
         <div className="wrap split" style={{ alignItems: 'center' }}>
-          <Photo src={p.photo} alt={`Portrait of ${p.name}, President`} label={p.name} className={s.portrait} />
+          <PhotoHalo className={s.portrait}><Photo src={p.photo} alt={`Portrait of ${p.name}, President`} label={p.name} className={s.portraitImg} /></PhotoHalo>
           <div className="stack" style={{ gap: 22, flexGrow: 1.4 }}>
             <h2 id="pres-h">A welcome from our President</h2>
             <blockquote className={s.quote}>“{p.opening}”</blockquote>
@@ -104,7 +112,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="events-h" className="section section--sand">
+      <section aria-labelledby="events-h" className="section section--sand cultural-section">
+        <SectionArtwork scene="events" />
         <div className="wrap">
           <div className="section-head">
             <h2 id="events-h">Coming up at the samaj</h2>
@@ -124,7 +133,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="spons-h" className="section">
+      <section aria-labelledby="spons-h" className="section cultural-section">
+        <SectionArtwork scene="sponsors" />
         <div className="wrap">
           <div className="section-head">
             <div className="stack" style={{ gap: 12, maxWidth: 640 }}>

@@ -7,6 +7,7 @@ import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
 import NotFound from './NotFound';
 import s from './Album.module.css';
+import { SectionArtwork } from '../components/artwork';
 
 function youtubeEmbed(url: string): string | null {
   const m = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
@@ -26,7 +27,8 @@ export default function Album() {
     <>
       <Seo path={`/media/${g.slug}`} title={title} description={`Photos from the Brahmin Samaj of Ontario ${title}.`} />
       <PageHead trail={[{ label: 'Media', to: '/media' }, { label: title }]} title={title} intro={`${photos.length} photos · Select any photo to see it full size.`} />
-      <section aria-label="Photos" style={{ padding: '64px 0 112px' }}>
+      <section aria-label="Photos" className="cultural-section" style={{ padding: '64px 0 112px' }}>
+        <SectionArtwork scene="media" />
         <div className="wrap">
           {video && <div style={{ aspectRatio: '16 / 9', marginBottom: 24, borderRadius: 18, overflow: 'hidden' }}><iframe src={video} title={`${title} video`} allowFullScreen loading="lazy" style={{ border: 0, width: '100%', height: '100%' }} /></div>}
           <ul className={s.grid}>
