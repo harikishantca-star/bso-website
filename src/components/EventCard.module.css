@@ -1,5 +1,5 @@
-.tile { flex: 0 0 88px; height: 96px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; gap: 4px; color: var(--maroon-deep); background: var(--marigold); }
-.tile.ended { background: #ede4d8; }
+.tile { flex: 0 0 88px; height: 96px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; gap: 4px; color: var(--color-text-on-accent); background: var(--color-accent); }
+.tile.ended { background: var(--color-surface-secondary); color: var(--color-text-secondary); }
 .mon { font-size: 14px; font-weight: 700; }
 .day { font-family: var(--font-display); font-size: 36px; }
 /* compact card (home) */
@@ -8,7 +8,7 @@
 .dl { margin: 18px 24px 24px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 17px; }
 .dl dt { font-weight: 700; }
 .dl dd { margin: 0; }
-.more { display: block; margin-top: auto; padding: 16px 24px; border-top: 1px solid var(--sand-line); font-weight: 700; color: var(--maroon); }
+.more { display: block; margin-top: auto; padding: 16px 24px; border-top: 1px solid var(--color-border); font-weight: 700; color: var(--color-primary); }
 /* row (events page) */
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding: 22px 26px; }
 .body { flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }

@@ -115,8 +115,8 @@ export function SubmitRow({ label, error, busy, errorCount }: { label: string; e
   return (
     <div className="span-all row" style={{ alignItems: 'center', gap: 16, marginTop: 8 }}>
       <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Sending…' : label}</button>
-      {errorCount > 0 && <p role="alert" style={{ fontWeight: 700, color: 'var(--error)' }}>{errorCount === 1 ? '1 answer' : `${errorCount} answers`} to fix before sending.</p>}
-      {error && <p role="alert" style={{ fontWeight: 700, color: 'var(--error)' }}>{error}</p>}
+      {errorCount > 0 && <p role="alert" style={{ fontWeight: 700, color: 'var(--color-error)' }}>{errorCount === 1 ? '1 answer' : `${errorCount} answers`} to fix before sending.</p>}
+      {error && <p role="alert" style={{ fontWeight: 700, color: 'var(--color-error)' }}>{error}</p>}
     </div>
   );
 }

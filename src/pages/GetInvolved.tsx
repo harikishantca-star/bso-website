@@ -24,7 +24,7 @@ export default function GetInvolved() {
             {ways.map((w) => (
               <li key={w.to}><Link className="card" to={w.to} style={{ padding: 30, height: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <h2 style={{ fontSize: 30 }}>{w.title}</h2><p className="muted">{w.text}</p>
-                <span style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--maroon)' }}>Continue →</span>
+                <span style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--color-primary)' }}>Continue →</span>
               </Link></li>
             ))}
           </ul>

@@ -37,7 +37,7 @@ export default function Sponsorship() {
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 12, flexGrow: 1.4 }}>
               {season.map((e) => (
                 <li key={e.slug} className="card" style={{ padding: '18px 20px' }}>
-                  <strong style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 22, color: 'var(--maroon-deep)', lineHeight: 1.2 }}>{e.title}</strong>
+                  <strong style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 22, color: 'var(--color-primary-hover)', lineHeight: 1.2 }}>{e.title}</strong>
                   {e.address.split(', ').at(-1)} · {MONTHS[Number(e.date?.slice(5, 7)) - 1]}
                 </li>
               ))}

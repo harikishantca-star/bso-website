@@ -55,10 +55,10 @@ export default function Registration() {
             )}
           </div>
           <aside aria-label="Before you register" className="stack" style={{ flex: '1 1 300px', gap: 18 }}>
-            <div className="stack silk" style={{ background: 'var(--maroon)', color: 'var(--cream)', borderRadius: 22, padding: 30, gap: 14 }}>
+            <div className="stack silk" style={{ background: 'var(--color-primary-surface)', color: 'var(--color-text-inverse)', borderRadius: 22, padding: 30, gap: 14 }}>
               <Silk />
-              <h2 style={{ color: 'var(--cream)', fontSize: 28 }}>Not a member yet?</h2>
-              <p style={{ fontSize: 17, color: 'var(--on-maroon)' }}>Events are for paid members. {m.map((t) => `${t.name} membership is ${cad(t.priceCad)} a year`).join('; ')}.</p>
+              <h2 style={{ color: 'var(--color-text-inverse)', fontSize: 28 }}>Not a member yet?</h2>
+              <p style={{ fontSize: 17, color: 'var(--color-text-on-primary)' }}>Events are for paid members. {m.map((t) => `${t.name} membership is ${cad(t.priceCad)} a year`).join('; ')}.</p>
               <Link className="btn btn-primary" to="/get-involved/memberships">Buy a membership</Link>
             </div>
             <p className="muted" style={{ fontSize: 17, padding: '0 6px' }}>Questions about an event? <Link to="/contact-us">Write to the committee</Link>.</p>

@@ -13,7 +13,7 @@ export function MembersOnlyNotice() {
   return (
     <div role="note" className="notice">
       <p><Icon name="lock" size={24} />All BSO events are for paid members only.</p>
-      <Link className="btn" to="/get-involved/memberships" style={{ background: 'var(--maroon-deep)', color: 'var(--cream)' }}>Pay membership · from {from}</Link>
+      <Link className="btn" to="/get-involved/memberships" style={{ background: 'var(--color-primary-active)', color: 'var(--color-text-inverse)' }}>Pay membership · from {from}</Link>
     </div>
   );
 }
@@ -39,10 +39,10 @@ export default function Events() {
       </section>
       <section id="past-section" aria-labelledby="past-h" style={{ padding: '16px 0 112px' }}>
         <div className="wrap">
-          <details id="past" open={upcoming.length === 0} style={{ borderTop: '1px solid var(--sand-line)', paddingTop: 8 }}>
+          <details id="past" open={upcoming.length === 0} style={{ borderTop: '1px solid var(--color-border)', paddingTop: 8 }}>
             <summary style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, minHeight: 72, flexWrap: 'wrap' }}>
-              <h2 id="past-h">Past events <span style={{ fontFamily: 'var(--font-body)', fontSize: 19, color: 'var(--muted)' }}>· {past.length} in {years}</span></h2>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, color: 'var(--maroon)' }}>Show or hide<Icon name="chevronDown" stroke={2.4} /></span>
+              <h2 id="past-h">Past events <span style={{ fontFamily: 'var(--font-body)', fontSize: 19, color: 'var(--color-text-secondary)' }}>· {past.length} in {years}</span></h2>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, color: 'var(--color-primary)' }}>Show or hide<Icon name="chevronDown" stroke={2.4} /></span>
             </summary>
             <ul style={{ listStyle: 'none', margin: '16px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
               {past.map((e) => <EventRow key={e.slug} e={e} />)}

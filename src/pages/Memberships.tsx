@@ -32,8 +32,8 @@ export default function Memberships() {
           <h2 id="how-h">Joining takes about two minutes</h2>
           <ol style={{ margin: 0, padding: 0, listStyle: 'none', flexGrow: 1.5 }}>
             {STEPS.map((step, i) => (
-              <li key={i} style={{ display: 'flex', gap: 20, padding: '22px 0', borderTop: '1px solid #dcc59c', borderBottom: i === STEPS.length - 1 ? '1px solid #dcc59c' : undefined }}>
-                <span aria-hidden="true" style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--saffron)', lineHeight: 1, minWidth: 28 }}>{i + 1}</span>
+              <li key={i} style={{ display: 'flex', gap: 20, padding: '22px 0', borderTop: '1px solid var(--color-border)', borderBottom: i === STEPS.length - 1 ? '1px solid var(--color-border)' : undefined }}>
+                <span aria-hidden="true" style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--color-primary)', lineHeight: 1, minWidth: 28 }}>{i + 1}</span>
                 <span style={{ fontSize: 19 }}>{step}</span>
               </li>
             ))}

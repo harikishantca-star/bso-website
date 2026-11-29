@@ -61,7 +61,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link to="/get-involved/memberships" className={`btn btn-primary ${s.join}`} onClick={() => track('Become a Member', { from: 'header' })}>Become a Member</Link>
+        <Link to="/get-involved/memberships" className={`btn btn-accent ${s.join}`} onClick={() => track('Become a Member', { from: 'header' })}>Become a Member</Link>
 
         <button type="button" className={s.burger} aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile(!mobile)}>
           <Icon name={mobile ? 'close' : 'menu'} size={18} stroke={2.4} />{mobile ? 'Close' : 'Menu'}
@@ -76,7 +76,7 @@ export function Header() {
               <ul>{item.children.map((c) => <li key={c.to}><Link to={c.to}>{c.label}</Link></li>)}</ul>
             </details>
           ) : <Link key={item.label} to={item.to}>{item.label}</Link>)}
-          <div className={s.mobileJoin}><Link to="/get-involved/memberships" className="btn btn-primary">Become a Member · from {fromPrice}</Link></div>
+          <div className={s.mobileJoin}><Link to="/get-involved/memberships" className="btn btn-accent">Become a Member · from {fromPrice}</Link></div>
         </nav>
       )}
     </header>

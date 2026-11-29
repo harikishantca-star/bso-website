@@ -8,7 +8,7 @@ export function SponsorGrid({ sponsors, min = 220, tall = false }: { sponsors: S
         const inner = sp.logo
           ? <img src={sp.logo} alt={sp.name} loading="lazy" style={{ maxHeight: tall ? 100 : 72, maxWidth: '80%', objectFit: 'contain' }} />
           : <><span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>Logo placeholder</span>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--maroon-deep)', lineHeight: 1.15 }}>{sp.name}</span></>;
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--color-primary-hover)', lineHeight: 1.15 }}>{sp.name}</span></>;
         const style: React.CSSProperties = { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, textAlign: 'center', padding: 18, height: tall ? 160 : 128 };
         return (
           <li key={sp.name}>
