@@ -1,0 +1,41 @@
+# Supabase CLI settings for the local stack used by CI (and `supabase start` on a developer machine).
+# Only what the tests need is switched on. Migrations come from ./migrations, data from ./seed.sql.
+project_id = "bso-website"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+# Match the hosted project: Supabase Dashboard → Settings → Infrastructure shows its version.
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/admin"]
+
+[storage]
+enabled = true
+
+[studio]
+enabled = false
+
+[local_smtp]
+enabled = false
+
+[realtime]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false

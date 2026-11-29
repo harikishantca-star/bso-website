@@ -69,6 +69,23 @@ Committee members edit the whole site at **brahminsamajontario.org/admin**: even
 
 Netlify or Vercel: build command `npm run build`, publish directory `dist`, plus the Supabase variables above. `public/_redirects` (Netlify) and `vercel.json` hold the old-URL redirects and the SPA fallback.
 
+## CI/CD
+
+`.github/workflows/ci.yml` runs on every push to `main` and on every pull request:
+
+1. **App:** typecheck, lint, unit tests, and a full build with prerendering. It also checks that `supabase/schema.sql` and `seed.sql` match the migrations and content files.
+2. **Database:** starts a local Supabase (PostgreSQL 15, as in production) with the CLI and applies every migration and the seed. Then it runs `supabase/tests/rls_test.sql`, runs the migrations again to prove re-running them is safe, and calls the public API as a visitor.
+3. **Deploy:** only after both pass. Pull requests get a Vercel preview, and its link is posted on the PR. `main` deploys to production.
+
+**To turn on deploys** (until then the deploy job is skipped with a notice):
+1. Create the Vercel project: import the repo at vercel.com/new, or run `npx vercel link`. In Project → Settings → Environment Variables, add the variables from `.env.example` for Production and Preview.
+2. In Project → Settings → Git, turn off automatic deployments (or don't connect the Git integration at all), so Vercel doesn't deploy untested commits alongside the workflow.
+3. In GitHub → Settings → Secrets and variables → Actions, add:
+   - `VERCEL_TOKEN`, from vercel.com/account/tokens;
+   - `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, from `.vercel/project.json` after `npx vercel link`.
+
+Database migrations are not applied to the live Supabase project automatically. Run new ones in the SQL Editor, as described in `docs/DATABASE.md`.
+
 ## Design files
 
 `design/` holds the original design canvas (one `.dc.html` artboard per page), `PRODUCT.md` and the design direction. `DESIGN.md` describes the design system.

@@ -3,3 +3,8 @@ dist
 dist-ssr
 dist-preview
 .env
+
+# Vercel CLI link and Supabase CLI local state
+.vercel
+supabase/.branches
+supabase/.temp
