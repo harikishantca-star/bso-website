@@ -9,6 +9,7 @@ import { Icon } from '../components/Icon';
 import { PayLink } from '../components/PayLink';
 import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
+import { Silk } from '../components/Silk';
 import { SponsorGrid } from '../components/SponsorGrid';
 import { track } from '../lib/analytics';
 import s from './Home.module.css';
@@ -113,7 +114,8 @@ export default function Home() {
           <div className={s.events}>
             {next.map((e) => <EventCard key={e.slug} e={e} />)}
             {next.length < 3 && past.length > 0 && (
-              <Link className={`card ${s.pastCard}`} to="/events#past">
+              <Link className={`card silk ${s.pastCard}`} to="/events#past">
+                <Silk />
                 <h3>{pastThatYear === 1 ? 'One gathering' : `${pastThatYear} gatherings`} in {lastYear}, from the {yearPast.at(-1)?.title} to {yearPast[0]?.title}</h3>
                 <span>See past events →</span>
               </Link>
@@ -135,9 +137,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="join-h" className={`bandhani ${s.joinWrap}`}>
+      <section aria-labelledby="join-h" className={`bandhani silk ${s.joinWrap}`}>
+        <Silk />
         <div className="wrap">
-          <div className={s.join}>
+          <div className={`silk ${s.join}`}>
+            <Silk />
             <div className="stack" style={{ gap: 16, flex: '1 1 380px' }}>
               <h2 id="join-h">Join the samaj for the year</h2>
               <p>Membership is what lets you and your family into every BSO event. It takes about two minutes and is paid on Square.</p>

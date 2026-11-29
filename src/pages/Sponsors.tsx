@@ -3,6 +3,7 @@ import { useContent } from '../content/ContentContext';
 import type { SponsorTier } from '../content/types';
 import { PageHead } from '../components/PageHead';
 import { Seo } from '../components/Seo';
+import { Silk } from '../components/Silk';
 import { SponsorGrid } from '../components/SponsorGrid';
 
 const GROUPS: { tiers: SponsorTier[]; name: string; covers: string; empty: string; min: number; tall?: boolean }[] = [
@@ -40,8 +41,10 @@ export default function Sponsors() {
       })}
       <section style={{ padding: '96px 0 112px' }}>
         <div className="wrap">
-          <div className="bandhani" style={{ borderRadius: 28, padding: 'clamp(14px, 2.4vw, 28px)' }}>
-            <div className="row" style={{ background: 'var(--maroon)', borderRadius: 20, padding: 'clamp(28px, 4vw, 48px)', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+          <div className="bandhani silk" style={{ borderRadius: 28, padding: 'clamp(14px, 2.4vw, 28px)' }}>
+            <Silk />
+            <div className="row silk" style={{ background: 'var(--maroon)', borderRadius: 20, padding: 'clamp(28px, 4vw, 48px)', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+              <Silk />
               <h2 style={{ color: 'var(--cream)', maxWidth: '20ch' }}>Put your business in front of the samaj</h2>
               <Link className="btn btn-primary" to="/get-involved/sponsorship">See sponsorship tiers</Link>
             </div>

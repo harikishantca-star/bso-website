@@ -138,6 +138,26 @@ a.card:hover .zoom { transform: scale(1.03); }
   background-size: 36px 36px;
   background-position: 0 -7px, -7px 0, 7px 0, 0 7px, 0 0;
 }
+/* Silk: a maroon area that shows the site's one moving silk (see components/Silk.tsx).
+   The element keeps its maroon background as the fallback; the canvas sits behind its content. */
+.silk { position: relative; isolation: isolate; }
+.silk-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
+/* Bandhani on silk: the dots move to a layer above the silk instead of the flat maroon. */
+.bandhani.silk { background-image: none; }
+.bandhani.silk::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--marigold) 0 2.2px, transparent 2.8px),
+    radial-gradient(circle, var(--marigold) 0 2.2px, transparent 2.8px),
+    radial-gradient(circle, var(--marigold) 0 2.2px, transparent 2.8px),
+    radial-gradient(circle, var(--marigold) 0 2.2px, transparent 2.8px),
+    radial-gradient(circle, var(--cream) 0 1.6px, transparent 2.2px);
+  background-size: 36px 36px;
+  background-position: 0 -7px, -7px 0, 7px 0, 0 7px, 0 0;
+}
+/* A bandhani strip inside a silk area lets that area's silk show between its dots. */
+.silk .bandhani:not(.silk) { background-color: transparent; }
+
 .dots-rule {
   height: 14px; opacity: 0.8;
   background-image: radial-gradient(circle, var(--gold) 0 2.4px, transparent 3px);

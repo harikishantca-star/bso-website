@@ -3,6 +3,7 @@ import { useContent } from '../content/ContentContext';
 import { buyLabel, cad, perLabel } from '../lib/price';
 import { Icon } from './Icon';
 import { PayLink } from './PayLink';
+import { Silk } from './Silk';
 import s from './PricingCard.module.css';
 
 interface Props { tier: PriceTier; kind: 'membership' | 'sponsor'; badge?: string }
@@ -11,7 +12,8 @@ export function PricingCard({ tier, kind, badge }: Props) {
   const { pricing } = useContent();
   const label = buyLabel(kind, tier);
   return (
-    <article className={`card ${s.card} ${tier.featured ? s.featured : ''}`}>
+    <article className={`card ${s.card} ${tier.featured ? `${s.featured} silk` : ''}`}>
+      {tier.featured && <Silk />}
       <div className={s.top}>
         <h3>{tier.name}</h3>
         {badge && tier.featured && <span className="badge badge--gold">{badge}</span>}

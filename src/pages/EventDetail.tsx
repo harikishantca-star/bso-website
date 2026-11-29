@@ -7,6 +7,7 @@ import { Icon } from '../components/Icon';
 import { Photo } from '../components/Photo';
 import { Seo } from '../components/Seo';
 import NotFound from './NotFound';
+import { Silk } from '../components/Silk';
 
 function downloadIcs(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
@@ -36,7 +37,8 @@ export default function EventDetail() {
   return (
     <>
       <Seo path={`/events/${e.slug}`} title={e.title} description={`${e.title}: ${longDate(e)}${e.startTime ? `, ${timeRange(e)}` : ''} at ${e.venue}. For paid BSO members.`} jsonLd={jsonLd} />
-      <section className="pagehead">
+      <section className="pagehead silk">
+        <Silk />
         <div className="wrap" style={{ paddingBottom: 56 }}>
           <Breadcrumbs trail={[{ label: 'Events', to: '/events' }, { label: e.title }]} />
           <div className="split" style={{ alignItems: 'stretch', gap: '36px 56px' }}>

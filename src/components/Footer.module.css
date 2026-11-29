@@ -1,5 +1,5 @@
 .footer { background: var(--maroon-deep); color: var(--cream); }
-.strip { height: 40px; background-color: var(--maroon);
+.strip { height: 40px; background-color: transparent; /* the footer's silk shows between the dots */
   background-image: radial-gradient(circle, var(--marigold) 0 2px, transparent 2.6px), radial-gradient(circle, var(--cream) 0 1.4px, transparent 2px);
   background-size: 20px 20px, 20px 20px; background-position: 0 0, 10px 10px; }
 .top { max-width: var(--wrap); margin: 0 auto; padding: 64px var(--gutter) 32px; display: flex; flex-wrap: wrap; gap: 48px 64px; }

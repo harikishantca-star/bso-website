@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useContent } from '../content/ContentContext';
 import { FacebookMark, InstagramMark } from './Icon';
+import { Silk } from './Silk';
 import s from './Footer.module.css';
 
 export function Footer() {
   const { site } = useContent();
   const year = new Date().getFullYear();
   return (
-    <footer className={s.footer}>
+    <footer className={`${s.footer} silk`}>
+      <Silk />
       <div className={s.strip} aria-hidden="true" />
       <div className={s.top}>
         <div className={s.brand}>
