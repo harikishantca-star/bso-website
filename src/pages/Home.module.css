@@ -1,13 +1,57 @@
-.heroWrap { padding: 28px 0 72px; }
-.hero { display: flex; flex-wrap: wrap; border-radius: var(--radius-lg); overflow: hidden; background: var(--maroon); min-height: min(640px, calc(100svh - 140px)); box-shadow: 0 30px 60px -40px rgb(75 14 26 / 0.7); }
-.heroText { flex: 5 1 400px; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 52px) 48px; color: var(--cream); animation: enter 0.8s var(--ease) both; }
-.heroText h1 { color: var(--cream); letter-spacing: -0.01em; font-size: clamp(38px, 4.6vw, 58px); }
-.tagline { font-family: var(--font-display); font-size: clamp(21px, 2vw, 25px); line-height: 1.35; color: var(--marigold); max-width: 24ch; }
-.fact { font-size: 19px; color: var(--on-maroon); }
-.fact strong { color: var(--cream); }
-.border { flex: 0 0 36px; min-height: 36px; }
-@media (max-width: 900px) { .border { flex-basis: 100%; order: 1; } .hero > section { order: 2; } .heroText { order: 0; } }
-@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Hero: a centred introduction on cream, then the committee carousel at full width. */
+.hero { position: relative; padding: clamp(16px, 2.2vw, 28px) 0 clamp(56px, 7vw, 88px); overflow-x: clip; }
+
+/* Faint bandhani lattice at the outer edges, fading out before it reaches the text. */
+.hero::before, .hero::after {
+  content: ''; position: absolute; top: 0; height: min(560px, 62%); width: min(24vw, 340px); pointer-events: none; opacity: 0.5;
+  background-image:
+    radial-gradient(circle, var(--marigold) 0 2px, transparent 2.6px),
+    radial-gradient(circle, var(--marigold) 0 2px, transparent 2.6px),
+    radial-gradient(circle, var(--marigold) 0 2px, transparent 2.6px),
+    radial-gradient(circle, var(--marigold) 0 2px, transparent 2.6px),
+    radial-gradient(circle, var(--gold) 0 1.4px, transparent 2px);
+  background-size: 36px 36px;
+  background-position: 0 -7px, -7px 0, 7px 0, 0 7px, 0 0;
+}
+.hero::before { left: 0; mask-image: radial-gradient(ellipse 100% 90% at 0% 30%, #000 10%, transparent 72%); }
+.hero::after { right: 0; mask-image: radial-gradient(ellipse 100% 90% at 100% 30%, #000 10%, transparent 72%); }
+@media (max-width: 900px) { .hero::before, .hero::after { display: none; } }
+
+.intro {
+  position: relative; z-index: 1; max-width: 1000px; margin-inline: auto; padding: 0 var(--gutter) clamp(24px, 2.8vw, 36px);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.intro > * { animation: rise 0.8s var(--ease) both; }
+.crest { animation-delay: 0s; }
+.headline { animation-delay: 0.08s; }
+.lead { animation-delay: 0.16s; }
+.actions { animation-delay: 0.24s; }
+
+/* The founding seal between two gold lines that fade outward. */
+.crest { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 20px); margin-bottom: clamp(10px, 1.4vw, 16px); }
+.flourish { width: clamp(40px, 9vw, 120px); height: 1.5px; background: linear-gradient(to left, var(--gold), rgb(180 133 42 / 0)); }
+.flourishEnd { transform: scaleX(-1); }
+.seal { width: clamp(96px, 8.4vw, 116px); height: auto; flex: 0 0 auto; overflow: visible; }
+.sealRim { fill: var(--cream-card); stroke: var(--gold); stroke-width: 1.5; }
+.sealInner { fill: none; stroke: var(--gold); stroke-width: 1; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
+.sealRing { font-family: var(--font-body); font-weight: 600; font-size: 9.6px; fill: var(--maroon); }
+.sealDots { fill: var(--marigold); }
+.sealYear { font-family: var(--font-display); font-size: 25px; fill: var(--maroon-deep); }
+
+.headline { font-size: clamp(34px, 4.6vw, 68px); line-height: 1.06; letter-spacing: -0.012em; max-width: 16ch; }
+.headline span { display: inline-block; }
+@media (min-width: 720px) { .headline { max-width: none; } .headline span { display: block; } }
+
+.lead { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: clamp(12px, 1.4vw, 16px); }
+.lead p:first-child { font-size: clamp(18px, 1.5vw, 20px); color: var(--muted); max-width: 46ch; }
+.tagline { font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; color: var(--maroon); }
+
+.actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: clamp(18px, 2vw, 24px); width: 100%; }
+.buttons { justify-content: center; }
+.price { font-size: 17px; color: var(--muted); }
+.price strong { color: var(--maroon-deep); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .mission { padding: 56px 0 96px; }
 .year { margin: 0; font-family: var(--font-display); font-size: clamp(120px, 17vw, 220px); line-height: 0.85; color: var(--saffron); letter-spacing: -0.02em; flex: 1 1 320px !important; }

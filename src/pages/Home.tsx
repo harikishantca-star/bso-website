@@ -1,9 +1,10 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../content/ContentContext';
 import { splitEvents } from '../lib/events';
 import { buyLabel, cad } from '../lib/price';
 import { EventCard } from '../components/EventCard';
-import { HeroSlider } from '../components/HeroSlider';
+import { CommitteeCarousel } from '../components/CommitteeCarousel';
 import { Icon } from '../components/Icon';
 import { PayLink } from '../components/PayLink';
 import { Photo } from '../components/Photo';
@@ -11,6 +12,25 @@ import { Seo } from '../components/Seo';
 import { SponsorGrid } from '../components/SponsorGrid';
 import { track } from '../lib/analytics';
 import s from './Home.module.css';
+
+/** The samaj's founding seal: the year at the centre, "Established … · Greater Toronto Area" round the rim. */
+function HeritageSeal({ year }: { year: number }) {
+  const ring = useId();
+  return (
+    <svg className={s.seal} viewBox="0 0 120 120" role="img" aria-label={`Established ${year}, Greater Toronto Area`}>
+      <circle cx="60" cy="60" r="57" className={s.sealRim} />
+      <circle cx="60" cy="60" r="39" className={s.sealInner} />
+      <path id={ring} d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0" fill="none" />
+      <text className={s.sealRing} aria-hidden="true">
+        <textPath href={`#${ring}`} textLength="296" lengthAdjust="spacing">ESTABLISHED {year} · GREATER TORONTO AREA ·</textPath>
+      </text>
+      <g className={s.sealDots} aria-hidden="true">
+        <circle cx="60" cy="38.5" r="1.7" /><circle cx="56.5" cy="42" r="1.7" /><circle cx="63.5" cy="42" r="1.7" /><circle cx="60" cy="45.5" r="1.7" />
+      </g>
+      <text x="60" y="71" textAnchor="middle" className={s.sealYear} aria-hidden="true">{year}</text>
+    </svg>
+  );
+}
 
 export default function Home() {
   const { events, pricing, site, sponsors } = useContent();
@@ -27,26 +47,29 @@ export default function Home() {
     <>
       <Seo path="/" title="Home" description="Brahmin Samaj of Ontario: a home for Brahmin families across the Greater Toronto Area since 1971. Events, membership, sponsorship and volunteering." />
 
-      <section aria-label="Welcome" className={s.heroWrap}>
-        <div className="wrap">
-          <div className={s.hero}>
-            <div className={s.heroText}>
-              <div className="stack" style={{ gap: 24 }}>
-                <h1>A home for Brahmin families across the GTA, since {site.founded}</h1>
-                <p className={s.tagline}>{site.tagline}</p>
-              </div>
-              <div className="stack" style={{ gap: 18 }}>
-                {family && <p className={s.fact}>{family.name} membership is <strong>{cad(family.priceCad)} a year</strong>. It opens every BSO event, from the havan to the garba.</p>}
-                <div className="row">
-                  <Link className="btn btn-primary" to="/get-involved/memberships" onClick={() => track('Become a Member', { from: 'hero' })}>Become a Member</Link>
-                  <Link className="btn btn-ghost-light" to="/events">See Upcoming Events</Link>
-                </div>
-              </div>
+      <section aria-labelledby="hero-h" className={s.hero}>
+        <div className={s.intro}>
+          <div className={s.crest}>
+            <span className={s.flourish} aria-hidden="true" />
+            <HeritageSeal year={site.founded} />
+            <span className={`${s.flourish} ${s.flourishEnd}`} aria-hidden="true" />
+          </div>
+          <h1 id="hero-h" className={s.headline}>
+            <span>Rooted in tradition.</span> <span>United in community.</span>
+          </h1>
+          <div className={s.lead}>
+            <p>A home for Brahmin families across the GTA, since {site.founded}.</p>
+            <p className={s.tagline}>{site.tagline}</p>
+          </div>
+          <div className={s.actions}>
+            <div className={`row ${s.buttons}`}>
+              <Link className="btn btn-primary" to="/get-involved/memberships" onClick={() => track('Become a Member', { from: 'hero' })}>Become a Member</Link>
+              <Link className="btn btn-outline" to="/events">Explore Upcoming Events</Link>
             </div>
-            <div className={`bandhani ${s.border}`} aria-hidden="true" />
-            <HeroSlider />
+            {family && <p className={s.price}>{family.name} membership · <strong>{cad(family.priceCad)}/year</strong></p>}
           </div>
         </div>
+        <CommitteeCarousel />
       </section>
 
       <section aria-labelledby="mission-h" className={s.mission}>
